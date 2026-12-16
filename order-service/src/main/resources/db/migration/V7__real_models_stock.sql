@@ -1,0 +1,1 @@
+INSERT INTO stock SELECT i, 12 FROM generate_series(301,358) i ON CONFLICT DO NOTHING;

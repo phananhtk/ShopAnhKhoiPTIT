@@ -1,0 +1,1162 @@
+{
+  "201": {
+    "name": "AMD Ryzen 5 5600X",
+    "url": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5600X.html",
+    "family": false
+  },
+  "202": {
+    "name": "AMD Ryzen 7 5800X",
+    "url": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-7-5800x.html",
+    "family": false
+  },
+  "301": {
+    "name": "AMD Ryzen 5 5600GT",
+    "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600gt.html",
+    "family": false
+  },
+  "302": {
+    "name": "AMD Ryzen 7 5700X3D",
+    "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700x3d.html",
+    "family": false
+  },
+  "401": {
+    "name": "AMD Ryzen 5 5500GT",
+    "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5500gt.html",
+    "family": false
+  },
+  "402": {
+    "name": "AMD Ryzen 7 5700",
+    "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700.html",
+    "family": false
+  },
+  "403": {
+    "name": "AMD Ryzen 5 5600X3D",
+    "url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600x3d.html",
+    "family": false
+  },
+  "404": {
+    "name": "AMD Ryzen 5 5500X3D",
+    "url": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5500x3d.html",
+    "family": false
+  },
+  "303": {
+    "name": "ASUS Prime GeForce RTX 5060 Ti 16GB OC",
+    "url": "https://www.asus.com/ca-en/motherboards-components/graphics-cards/prime/prime-rtx5060ti-o16g/techspec/",
+    "family": false
+  },
+  "304": {
+    "name": "MSI GeForce RTX 5060 Ti Ventus 2X OC Plus 16GB",
+    "url": "https://storage-asset.msi.com/datasheet/vga/global/GeForce-RTX-5060-Ti-16G-VENTUS-2X-OC-PLUS.pdf#page=1",
+    "family": false
+  },
+  "405": {
+    "name": "ASUS TUF Gaming GeForce RTX 5090 OC 32GB",
+    "url": "https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5090-o32g-gaming/techspec/",
+    "family": false
+  },
+  "406": {
+    "name": "Gigabyte Radeon RX 9060 XT Gaming OC 8GB",
+    "url": "https://www.gigabyte.com/Graphics-Card/GV-R9060XTGAMING-OC-8GD/sp",
+    "family": false
+  },
+  "407": {
+    "name": "Gigabyte GeForce RTX 3050 Windforce OC 6GB",
+    "url": "https://www.gigabyte.com/Graphics-Card/GV-N3050WF2OC-6GD/sp",
+    "family": false
+  },
+  "408": {
+    "name": "ASUS Prime GeForce RTX 4060 Ti OC 8GB",
+    "url": "https://www.asus.com/motherboards-components/graphics-cards/prime/prime-rtx4060ti-o8g/techspec/",
+    "family": false
+  },
+  "409": {
+    "name": "Gigabyte GeForce RTX 3060 Windforce OC V2 12GB",
+    "url": "https://www.gigabyte.com/eu/Graphics-Card/GV-N3060WF2OC-12GD-rev-20/sp",
+    "family": false
+  },
+  "410": {
+    "name": "MSI GeForce RTX 5050 Gaming OC 8GB",
+    "url": "https://www.msi.com/Graphics-Card/GeForce-RTX-5050-8G-Gaming-oc/Specification",
+    "family": false
+  },
+  "305": {
+    "name": "MSI B550M PRO-VDH WIFI",
+    "url": "https://www.msi.com/Motherboard/B550M-PRO-VDH-WIFI/Specification",
+    "family": false
+  },
+  "306": {
+    "name": "ASUS Prime B550M-A",
+    "url": "https://www.asus.com/motherboards-components/motherboards/all-series/prime-b550m-a/techspec/",
+    "family": false
+  },
+  "411": {
+    "name": "Gigabyte B550M Aorus Elite AX",
+    "url": "https://www.gigabyte.com/Motherboard/B550M-AORUS-ELITE-AX-rev-15/sp",
+    "family": true
+  },
+  "412": {
+    "name": "MSI A520M-A PRO",
+    "url": "https://www.msi.com/Motherboard/A520M-A-PRO/Specification?form=MG0AV3",
+    "family": false
+  },
+  "413": {
+    "name": "MSI MPG B550 Gaming Plus",
+    "url": "https://www.msi.com/Motherboard/MPG-B550-GAMING-PLUS/Specification",
+    "family": false
+  },
+  "414": {
+    "name": "MSI B550M PRO-VDH",
+    "url": "https://www.msi.com/Motherboard/B550M-PRO-VDH/Specification",
+    "family": false
+  },
+  "415": {
+    "name": "MSI B650M Gaming WiFi",
+    "url": "https://www.msi.com/Motherboard/B650M-GAMING-WIFI/Specification",
+    "family": false
+  },
+  "416": {
+    "name": "ASUS TUF Gaming B650M-E WiFi",
+    "url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650m-e-wifi/techspec/",
+    "family": false
+  },
+  "307": {
+    "name": "Corsair Vengeance LPX DDR4 16GB",
+    "url": "https://www.corsair.com/us/en/p/memory/cmk16gx4m1e3200c16/vengeancea-lpx-16gb-1-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk16gx4m1e3200c16?position=11&queryID=d6e0c7db30e0b6a4cb3fba51c4787416",
+    "family": false
+  },
+  "308": {
+    "name": "G.Skill Ripjaws M5 RGB DDR5 32GB",
+    "url": "https://www.gskill.com/specification/165/421/1716885128/F5-5200J4040A16GX2-RM5RW-Specification",
+    "family": false
+  },
+  "417": {
+    "name": "G.Skill Ripjaws M5 RGB 32GB DDR5-6000",
+    "url": "https://www.gskill.com/product/165/421/1725420239/F5-6000J3636F16GX2-RM5RK",
+    "family": false
+  },
+  "418": {
+    "name": "Corsair Dominator Titanium RGB 64GB DDR5-6600",
+    "url": "https://www.corsair.com/us/en/p/memory/cmp64gx5m2x6600c32/dominator-titanium-rgb-64gb-2x32gb-ddr5-dram-6600mt-s-cl32-intel-xmp-memory-kit-black-cmp64gx5m2x6600c32?position=24&queryID=e35d6c912298b391e82d75080da8d7c7",
+    "family": false
+  },
+  "419": {
+    "name": "SSTC U3200A 8GB DDR4-3200",
+    "url": "https://sstc.tech/products/sstc-ddr4-u-dimm-3200mhz-1-2v-8gb-16gb-a",
+    "family": true
+  },
+  "420": {
+    "name": "Corsair Vengeance 96GB DDR5-6000",
+    "url": "https://www.corsair.com/us/en/p/memory/cmh96gx5m2e6000c36/vengeance-rgb-96gb-2x48gb-ddr5-dram-6000mts-cl36-memory-kit-cmh96gx5m2e6000c36?position=11&queryID=f667c7ad6337cd076a18d86d6a89d2f9",
+    "family": true
+  },
+  "421": {
+    "name": "Kingston Fury Beast RGB 16GB DDR5-6000",
+    "url": "https://www.kingston.com/unitedkingdom/en/memory/search?partid=KF560C36BBE2A-16",
+    "family": true
+  },
+  "422": {
+    "name": "G.Skill Trident Z 32GB DDR4-3200",
+    "url": "https://www.gskill.com/specification/165/168/1536199966/F4-3200C16D-32GTZ-Specification",
+    "family": false
+  },
+  "309": {
+    "name": "Samsung 990 PRO NVMe 2TB",
+    "url": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_990_PRO_Datasheet_Rev.1.0_10129514072296.pdf?pubDate=20261118#page=3",
+    "family": false
+  },
+  "310": {
+    "name": "Kingston NV3 NVMe 1TB",
+    "url": "https://www.kingston.com/en/ssd/nv3-nvme-pcie-ssd?capacity=1tb",
+    "family": true
+  },
+  "423": {
+    "name": "Kingston KC3000 NVMe 2TB",
+    "url": "https://www.kingston.com/en/ssd/kc3000-nvme-m2-solid-state-drive",
+    "family": true
+  },
+  "424": {
+    "name": "Samsung 9100 PRO NVMe 1TB",
+    "url": "https://image-us.samsung.com/SamsungUS/home/pdf/2025_9100PRO_Memory_SpecSheet_022025_FINAL.pdf#page=2",
+    "family": false
+  },
+  "425": {
+    "name": "Samsung 990 EVO Plus NVMe 1TB",
+    "url": "https://www.samsung.com/us/memory-storage/nvme-ssd/990-evo-plus-gen4-nvme-ssd-1tb-sku-mz-v9s1t0b-am/",
+    "family": false
+  },
+  "426": {
+    "name": "Samsung 970 EVO Plus NVMe 500GB",
+    "url": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_970_EVO_Plus_Data_Sheet_Rev.3.0_10129514071343.pdf#page=3",
+    "family": false
+  },
+  "427": {
+    "name": "Kingston A400 M.2 SATA 240GB",
+    "url": "https://www.kingston.com/en/memory/search/discontinuedmodels?partid=SA400M8%2F240G",
+    "family": true
+  },
+  "428": {
+    "name": "Samsung 870 QVO SATA 4TB",
+    "url": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_QVO_Data_Sheet_Rev1.1_10129514050592.pdf#page=5",
+    "family": false
+  },
+  "311": {
+    "name": "Seagate Expansion Portable 2TB",
+    "url": "https://www.seagate.com/support/external-hard-drives/portable-hard-drives/expansion-portable/",
+    "family": true
+  },
+  "312": {
+    "name": "Seagate FireCuda HDD 4TB",
+    "url": "https://www.seagate.com/support/internal-hard-drives/desktop-hard-drives/firecuda-hdd/",
+    "family": true
+  },
+  "429": {
+    "name": "Seagate Exos 10TB",
+    "url": "https://www.seagate.com/support/internal-hard-drives/enterprise-hard-drives/exos-7e10/",
+    "family": true
+  },
+  "430": {
+    "name": "Seagate Expansion Portable 4TB",
+    "url": "https://www.seagate.com/support/external-hard-drives/portable-hard-drives/expansion-portable/",
+    "family": true
+  },
+  "431": {
+    "name": "Seagate One Touch Password 5TB",
+    "url": "https://www.seagate.com/support/external-hard-drives/portable-hard-drives/one-touch-password/",
+    "family": true
+  },
+  "432": {
+    "name": "Seagate Expansion Desktop 20TB",
+    "url": "https://www.seagate.com/support/external-hard-drives/desktop-hard-drives/expansion-desktop/",
+    "family": true
+  },
+  "433": {
+    "name": "Seagate Expansion Portable USB-C 2TB",
+    "url": "https://www.seagate.com/products/personal-storage-devices/expansion-portable-external-hard-drive/?sku=STNN2000400",
+    "family": true
+  },
+  "434": {
+    "name": "Seagate One Touch Desktop USB-C 8TB",
+    "url": "https://www.seagate.com/products/personal-storage-devices/one-touch-desktop-external-hard-drive/?prodSrc=consumer&sku=STNB8000400&store=1&use_case=general",
+    "family": true
+  },
+  "313": {
+    "name": "MSI MAG A650BN 650W",
+    "url": "https://www.msi.com/Power-Supply/MAG-A650BN/Specification",
+    "family": false
+  },
+  "314": {
+    "name": "Corsair CX650 650W Bronze",
+    "url": "https://www.corsair.com/us/en/p/psu/cp-9020278-na/cx-series-cx650-650-watt-80-plus-bronze-atx-power-supply-cp-9020278-na?position=10&queryID=b453e5e994447c05e66bb3e4b4a5d229",
+    "family": true
+  },
+  "435": {
+    "name": "be quiet! Pure Power 13 M 1000W",
+    "url": "https://www.bequiet.com/en-us/products/pure-power-13-m-1000w-2",
+    "family": false
+  },
+  "436": {
+    "name": "ASUS TUF Gaming 1200W EVO",
+    "url": "https://www.asus.com/motherboards-components/power-supply-units/tuf-gaming/tuf-gaming-1200g-evo/techspec/",
+    "family": false
+  },
+  "437": {
+    "name": "Cooler Master Elite Gold 850W",
+    "url": "https://www.coolermaster.com/en-global/products/elite-gold-850.html",
+    "family": false
+  },
+  "438": {
+    "name": "FSP VIC BD 750W",
+    "url": "https://www.fsplifestyle.com/en/product/VICBD750W.html",
+    "family": true
+  },
+  "439": {
+    "name": "Corsair RM850e 850W",
+    "url": "https://www.corsair.com/us/en/p/psu/CP-9020263-NA/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-cp-9020263-na",
+    "family": true
+  },
+  "440": {
+    "name": "MSI MAG A750BNL PCIE5 III",
+    "url": "",
+    "family": false
+  },
+  "315": {
+    "name": "NZXT H9 Elite White",
+    "url": "https://nzxt.com/products/h9-elite",
+    "family": false
+  },
+  "316": {
+    "name": "Corsair 5000D Airflow White",
+    "url": "https://www.corsair.com/ww/en/p/pc-cases/CC-9011211-WW/5000d-airflow-tempered-glass-mid-tower-atx-pc-case-white-cc-9011211-ww",
+    "family": false
+  },
+  "441": {
+    "name": "DeepCool CG540 4F",
+    "url": "https://www.deepcool.com/download/pdf/CG540.pdf#page=1",
+    "family": true
+  },
+  "442": {
+    "name": "ASUS ROG Hyperion GR701",
+    "url": "https://rog.asus.com/us/cases/rog-hyperion-gr701-model/spec/",
+    "family": false
+  },
+  "443": {
+    "name": "Thermaltake View 300 MX Snow",
+    "url": "https://thermaltake.com/products/view-300-mx-snow-mid-tower-chassis",
+    "family": false
+  },
+  "444": {
+    "name": "Corsair 7000D Airflow Black",
+    "url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011218-ww/7000d-airflow-full-tower-atx-pc-case-black-cc-9011218-ww?position=1&queryID=cc7890abd274a84226b5fae500962123",
+    "family": false
+  },
+  "445": {
+    "name": "NZXT H5 Flow Black H51",
+    "url": "https://support.nzxt.com/hc/en-us/articles/37734705208347-H5-2022-Series-Specs",
+    "family": false
+  },
+  "446": {
+    "name": "Lian Li O11 Dynamic Mini Snow",
+    "url": "https://lian-li.com/product/o11-dynamic-mini/",
+    "family": true
+  },
+  "317": {
+    "name": "Xiaomi 14T Pro 12GB/512GB",
+    "url": "https://www.mi.com/global/product/xiaomi-14t-pro/specs/",
+    "family": true
+  },
+  "318": {
+    "name": "Xiaomi 15 12GB/512GB",
+    "url": "https://www.mi.com/global/product/xiaomi-15/specs/",
+    "family": true
+  },
+  "447": {
+    "name": "iPhone 16 Pro Max 256GB",
+    "url": "https://support.apple.com/en-us/121032",
+    "family": true
+  },
+  "448": {
+    "name": "iPhone 16 128GB",
+    "url": "https://support.apple.com/en-gb/121029",
+    "family": true
+  },
+  "449": {
+    "name": "iPhone 15 Pro 128GB",
+    "url": "https://support.apple.com/en-us/111829",
+    "family": true
+  },
+  "450": {
+    "name": "iPhone 15 Plus 128GB",
+    "url": "https://support.apple.com/en-ie/111830",
+    "family": true
+  },
+  "451": {
+    "name": "Samsung Galaxy Z Fold6 256GB",
+    "url": "https://www.samsung.com/uk/business/smartphones/galaxy-z/galaxy-z-fold6-pink-256gb-sm-f956blibeub/",
+    "family": true
+  },
+  "452": {
+    "name": "iPhone 15 128GB",
+    "url": "https://support.apple.com/en-us/111831",
+    "family": true
+  },
+  "319": {
+    "name": "Xiaomi Redmi Note 14 4G 8GB/256GB",
+    "url": "https://www.mi.com/global/product/redmi-note-14/specs/",
+    "family": true
+  },
+  "320": {
+    "name": "Xiaomi Redmi 15C 6GB/128GB",
+    "url": "https://www.mi.com/global/product/redmi-15c/specs/",
+    "family": true
+  },
+  "453": {
+    "name": "Samsung Galaxy A16 256GB",
+    "url": "https://www.samsung.com/es/smartphones/galaxy-a/galaxy-a16-black-256gb-sm-a165fzkceub/",
+    "family": true
+  },
+  "454": {
+    "name": "Samsung Galaxy A15 8GB/128GB",
+    "url": "https://www.samsung.com/sec/smartphones/galaxy-a15-lte-a155/SM-A155NLBEKOO/",
+    "family": true
+  },
+  "455": {
+    "name": "vivo Y28 8GB/128GB",
+    "url": "https://www.vivo.com/en/products/param/y28",
+    "family": true
+  },
+  "456": {
+    "name": "vivo Y03 128GB",
+    "url": "https://www.vivo.com/en/products/param/y03",
+    "family": true
+  },
+  "457": {
+    "name": "realme Note 60 6GB/128GB",
+    "url": "https://www.realme.com/global/realme-note60/specs?inviteId=opxf",
+    "family": true
+  },
+  "458": {
+    "name": "Xiaomi Redmi 13C 4GB/128GB",
+    "url": "https://www.mi.com/uk/product/redmi-13c/specs/",
+    "family": true
+  },
+  "321": {
+    "name": "ASUS Vivobook S 14 M3407KA-SF034W",
+    "url": "https://www.asus.com/laptops/for-home/vivobook/asus-vivobook-s14-m3407/techspec/",
+    "family": true
+  },
+  "322": {
+    "name": "ASUS Vivobook 16 X1607CA-MB399W",
+    "url": "https://www.asus.com/laptops/for-home/vivobook/asus-vivobook-16-x1607/techspec/",
+    "family": true
+  },
+  "459": {
+    "name": "HP 240R G10-C3RU7AT",
+    "url": "https://support.hp.com/id-en/document/ish_11583433-11583578-16",
+    "family": true
+  },
+  "460": {
+    "name": "Dell 15 DC15255-DC5R5973W1-2Y",
+    "url": "https://www.dell.com/en-us/shop/Laptop/spd/Dell15LaptopDC15255/dc15255_so_3?tfcid=98304459",
+    "family": true
+  },
+  "461": {
+    "name": "HP 15 fc0023AU-D0BH1PA",
+    "url": "https://www.hp.com/lk-en/products/laptops/product-details/product-specifications/2103584359",
+    "family": true
+  },
+  "462": {
+    "name": "MSI Modern 15 F1MG-1264VN",
+    "url": "https://vn.msi.com/Business-Productivity/Modern-15-F1MX/Specification",
+    "family": true
+  },
+  "463": {
+    "name": "Lenovo IdeaPad Slim 3 15IPH11-83UR00A4VN",
+    "url": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15IPH11/IdeaPad_Slim_3_15IPH11_Spec.PDF#page=2",
+    "family": true
+  },
+  "464": {
+    "name": "ASUS Zenbook 14 UX3405CA-ST629W",
+    "url": "https://www.asus.com/us/laptops/for-home/zenbook/asus-zenbook-14-ux3405/techspec/",
+    "family": true
+  },
+  "323": {
+    "name": "Acer Nitro V 15 ANV15-52-74UM",
+    "url": "https://store.acer.com/de-de/acer-nitro-v-15-gaming-notebook-anv15-52-schwarz-nh-qz9eg-00t",
+    "family": true
+  },
+  "324": {
+    "name": "Acer Aspire 7 A715-59G-59RD",
+    "url": "https://www.acer.com/my-en/laptops/aspire/aspire-7-intel/pdp/NH.DXYSM.001",
+    "family": true
+  },
+  "465": {
+    "name": "ASUS TUF Gaming A15 FA506NCQ-HN005W",
+    "url": "https://www.asus.com/ca-en/laptops/for-gaming/tuf-gaming/2021-asus-tuf-gaming-a15/techspec/",
+    "family": true
+  },
+  "466": {
+    "name": "HP Gaming VICTUS 15 fa2731TX-B85LNPA",
+    "url": "https://www.hp.com/lk-en/products/laptops/product-details/product-specifications/2102910871",
+    "family": true
+  },
+  "467": {
+    "name": "MSI Cyborg 15 Black Edition A13VEO-2608VN",
+    "url": "https://storage-asset.msi.com/specSheet/pl/nb/Cyborg%2015%20Black%20Edition%20A13VEO-2629PLY.pdf#page=1",
+    "family": true
+  },
+  "468": {
+    "name": "Lenovo Gaming LOQ 15IRX9-83DV003CVN",
+    "url": "https://psreftest.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX9/LOQ_15IRX9_Spec.PDF#page=2",
+    "family": true
+  },
+  "469": {
+    "name": "GIGABYTE Gaming A16 GA6H-GAMING-A16-CMHI2VN893SH",
+    "url": "https://www.gigabyte.com/sg/Laptop/GIGABYTE-GAMING-A16-GA6H/sp",
+    "family": true
+  },
+  "470": {
+    "name": "MSI Gaming Katana 15 HX B14WFK-025VN",
+    "url": "https://storage-asset.msi.com/excelSku/vn/nb/Katana%2015%20HX%20B14WFK%20%28025VN%29.pdf#page=1",
+    "family": true
+  },
+  "325": {
+    "name": "ASUS ProArt PA279CV-R 27 inch",
+    "url": "https://www.asus.com/displays-desktops/monitors/proart/proart-display-pa279cv/techspec/",
+    "family": true
+  },
+  "326": {
+    "name": "ASUS ProArt PA278QEV 27 inch",
+    "url": "https://www.asus.com/my/displays-desktops/monitors/proart/proart-display-pa278qev/techspec/",
+    "family": false
+  },
+  "471": {
+    "name": "ASUS ProArt PA247CV",
+    "url": "https://www.asus.com/us/displays-desktops/monitors/proart/proart-display-pa247cv/techspec/",
+    "family": false
+  },
+  "472": {
+    "name": "ASUS ProArt PA249CGV",
+    "url": "https://www.asus.com/us/displays-desktops/monitors/proart/proart-display-pa249cgv/techspec/",
+    "family": false
+  },
+  "473": {
+    "name": "ASUS ProArt PA279CDV",
+    "url": "https://www.asus.com/displays-desktops/monitors/proart/proart-display-oled-pa279cdv/techspec/",
+    "family": false
+  },
+  "474": {
+    "name": "ViewSonic ColorPro VP2766-4K",
+    "url": "https://manuals.viewsonic.com/VP2766-4K",
+    "family": false
+  },
+  "475": {
+    "name": "LG 27UP850K-W",
+    "url": "https://www.lg.com/us/monitors/lg-27up850k-w-4k-uhd-led-monitor",
+    "family": false
+  },
+  "476": {
+    "name": "Dell UltraSharp U3225QE",
+    "url": "https://www.dell.com/en-us/shop/Monitors/apd/Dell-UltraSharp-32-4K-Thunderbolt-Hub-Monitor---U3225QE/u3225qe_monitor/-?tfcid=34104670",
+    "family": false
+  },
+  "327": {
+    "name": "ASUS TUF Gaming VG27AQ5F 27 inch",
+    "url": "https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aq5f/",
+    "family": false
+  },
+  "328": {
+    "name": "ASUS TUF Gaming VG259Q5A",
+    "url": "https://www.asus.com/us/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg259q5a/techspec/",
+    "family": false
+  },
+  "477": {
+    "name": "ASUS TUF GAMING VG27AQM5A",
+    "url": "https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aqm5a/techspec/",
+    "family": false
+  },
+  "478": {
+    "name": "ASUS TUF GAMING VG27AQME5F",
+    "url": "https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aqme5f/techspec/",
+    "family": false
+  },
+  "479": {
+    "name": "ASUS TUF GAMING VG249QE5A-R",
+    "url": "https://www.asus.com/us/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg249qe5a/techspec/",
+    "family": true
+  },
+  "480": {
+    "name": "ASUS TUF GAMING VG259QMR5A",
+    "url": "https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg259qmr5a/techspec/",
+    "family": false
+  },
+  "481": {
+    "name": "ASUS TUF GAMING VG27UQEL5A",
+    "url": "https://www.asus.com/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27uqel5a/techspec/",
+    "family": false
+  },
+  "482": {
+    "name": "MSI MAG 272QP QD-OLED X24",
+    "url": "https://www.msi.com/Monitor/MAG-272QP-QD-OLED-X24/Specification",
+    "family": false
+  },
+  "329": {
+    "name": "Xiaomi Redmi Buds 6",
+    "url": "https://www.mi.com/sa-en/product/redmi-buds-6/specs/",
+    "family": false
+  },
+  "330": {
+    "name": "Xiaomi Redmi Buds 6 Lite",
+    "url": "https://www.mi.com/sg/product/redmi-buds-6-lite/specs/",
+    "family": false
+  },
+  "483": {
+    "name": "Apple AirPods Pro 3 Trắng MFHP4",
+    "url": "https://www.apple.com/airpods-pro/specs/",
+    "family": false
+  },
+  "484": {
+    "name": "ASUS ROG PELTA",
+    "url": "https://rog.asus.com/us/headsets-audio/headsets/wireless-headsets/rog-pelta/spec/",
+    "family": false
+  },
+  "485": {
+    "name": "ASUS ROG Cetra II Core",
+    "url": "https://rog.asus.com/us/headsets-audio/in-ear-headphone/rog-cetra-ii-core-model/spec/",
+    "family": false
+  },
+  "486": {
+    "name": "Sony WH-CH530",
+    "url": "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wh-ch530/specifications",
+    "family": true
+  },
+  "487": {
+    "name": "ASUS TUF H3",
+    "url": "https://www.asus.com/us/accessories/headsets-and-audio/tuf-gaming/tuf-gaming-h3-headset/techspec/",
+    "family": false
+  },
+  "488": {
+    "name": "ASUS TUF H1 Gen II",
+    "url": "https://www.asus.com/us/accessories/headsets-and-audio/tuf-gaming/tuf-gaming-h1-gen-ii/techspec/",
+    "family": false
+  },
+  "331": {
+    "name": "Xiaomi Sound Outdoor 30W",
+    "url": "https://www.mi.com/us/product/xiaomi-sound-outdoor/specs/",
+    "family": true
+  },
+  "332": {
+    "name": "Xiaomi Sound Pocket 5W",
+    "url": "https://www.mi.com/us/product/xiaomi-sound-pocket/specs/",
+    "family": false
+  },
+  "489": {
+    "name": "Marshall Party Bromley 750",
+    "url": "https://www.marshall.com/mc/en/product/bromley-750",
+    "family": false
+  },
+  "490": {
+    "name": "Marshall Middleton II",
+    "url": "https://www.marshall.com/cr/en/product/middleton-ii",
+    "family": false
+  },
+  "491": {
+    "name": "JBL Charge 6",
+    "url": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw1ec37891/pdfs/PA_JBL_Charge%206_QSG_Global_SOP_V10_online.pdf#page=1",
+    "family": false
+  },
+  "492": {
+    "name": "JBL Partybox 720",
+    "url": "https://www.jbl.com/PARTYBOX-720.html/",
+    "family": false
+  },
+  "493": {
+    "name": "Soundcore Boom Go 3i",
+    "url": "https://support.soundcore.com/s/product-description?recordId=a08e200000K6u8tAAB",
+    "family": false
+  },
+  "494": {
+    "name": "Havit SQ146BT 1 Mic",
+    "url": "",
+    "family": false
+  },
+  "333": {
+    "name": "Logitech M331 Silent Black",
+    "url": "https://www.logitech.com/en-us/shop/p/m331-silent-plus-mouse",
+    "family": false
+  },
+  "334": {
+    "name": "Logitech MX Master 4 Graphite",
+    "url": "https://www.logitech.com/content/dam/logitech/en/business/pdf/mx-master-4-business-datasheet.pdf#page=2",
+    "family": false
+  },
+  "495": {
+    "name": "Logitech Signature M650",
+    "url": "https://hub.sync.logitech.com/m650/post/specifications---signature-m650-dotbTrB1mkoalg3",
+    "family": true
+  },
+  "496": {
+    "name": "Rapoo M590",
+    "url": "",
+    "family": false
+  },
+  "497": {
+    "name": "Philips SPK7438",
+    "url": "https://www.documents.philips.com/assets/20240919/ba3b832959bc484da024b1f000bb672a.pdf#page=2",
+    "family": true
+  },
+  "498": {
+    "name": "Logitech MX Anywhere 3s",
+    "url": "https://www.logitech.com/en-us/shop/p/mx-anywhere-3s.910-005665",
+    "family": false
+  },
+  "499": {
+    "name": "Logitech M240",
+    "url": "https://hub.sync.logitech.com/m240/post/specifications---m240-VHGrBZQng0q9M99",
+    "family": false
+  },
+  "500": {
+    "name": "Rapoo B2W",
+    "url": "",
+    "family": false
+  },
+  "335": {
+    "name": "Logitech Pebble Keys 2 K380s Rose",
+    "url": "https://gaming.logitech.com/en-us/shop/p/pebble-keys-2.920-011775",
+    "family": false
+  },
+  "336": {
+    "name": "Logitech G Pro X TKL Lightspeed Tactile",
+    "url": "https://www.logitechg.com/en-eu/shop/p/pro-x-tkl-wireless-keyboard",
+    "family": false
+  },
+  "501": {
+    "name": "ASUS ROG Azoth X M704 Storm",
+    "url": "https://rog.asus.com/us/keyboards/keyboards/aura-rgb/rog-azoth-x/spec/",
+    "family": true
+  },
+  "502": {
+    "name": "Logitech Signature Slim Solar K980",
+    "url": "https://hub.sync.logitech.com/k980/post/specifications---signature-slim-solar-k980-keyboard-YILplI2WRWyt7bq",
+    "family": false
+  },
+  "503": {
+    "name": "ASUS TUF Gaming K3 Gen II",
+    "url": "https://www.asus.com/accessories/keyboards/tuf-gaming/tuf-gaming-k3-gen-ii/",
+    "family": false
+  },
+  "504": {
+    "name": "ASUS TUF Gaming K1",
+    "url": "https://www.asus.com/us/accessories/keyboards/tuf-gaming/tuf-gaming-k1/techspec/",
+    "family": false
+  },
+  "505": {
+    "name": "Akko FUN60 Pro SP",
+    "url": "https://www.monsgeek.com/keyboard/fun60-pro-magnetic-keyboard/",
+    "family": true
+  },
+  "506": {
+    "name": "Razer BlackWidow V4 TKL HyperSpeed",
+    "url": "https://mysupport.razer.com/app/answers/detail/a_id/15142/~/razer-blackwidow-v4-tenkeyless-hyperspeed-%7C-rz03-0548-support-%26-faqs",
+    "family": false
+  },
+  "337": {
+    "name": "Xiaomi 33W Power Bank Pocket Edition Pro 10000mAh",
+    "url": "https://www.mi.com/pl/product/xiaomi-33w-power-bank-10000mah-pocket-edition-pro/specs/",
+    "family": false
+  },
+  "338": {
+    "name": "MIPOW Cube X 10000 PD 18W II",
+    "url": "",
+    "family": false
+  },
+  "507": {
+    "name": "Anker MagGo 2 Pro A110R 10000mAh 45W",
+    "url": "https://www.anker.com/products/a110r-qi2-maggo-2-pro-magnetic-power-bank?variant=46550444277910",
+    "family": false
+  },
+  "508": {
+    "name": "Ugreen PB610 10000mAh 45W",
+    "url": "https://us.ugreen.com/products/nexode-pro-power-bank-10000mah-45w-built-in-cable",
+    "family": true
+  },
+  "509": {
+    "name": "Xmobile TFT PY015 10000mAh 20W",
+    "url": "",
+    "family": false
+  },
+  "510": {
+    "name": "Baseus Qpow 3 Ultra 20000mAh 45W",
+    "url": "https://pl.baseus.com/products/powerbank-baseus-enerfill-fc31-qpow3-20000mah-45w-z-wyswietlaczem-cyfrowym-z-2-wbudowanymi-kablami-usb-c-bialy",
+    "family": true
+  },
+  "511": {
+    "name": "Ugreen PB727 10000mAh 55W",
+    "url": "https://de.ugreen.com/products/powerbank-10000mah-55w-integriertem-kabel-airpyra?variant=52657832919383",
+    "family": true
+  },
+  "512": {
+    "name": "Anker Zolo A1695 25000mAh 165W",
+    "url": "https://www.anker.com/uk/products/a1695-anker-power-bank-25000mah-165w",
+    "family": false
+  },
+  "339": {
+    "name": "Canon EOS R50 Body",
+    "url": "https://asia.canon/en/consumer/eos-r50/body/specification",
+    "family": false
+  },
+  "340": {
+    "name": "Sony ZV-E10 + E PZ 16–50mm OSS II",
+    "url": "https://www.sony.com/electronics/support/e-mount-body/zv-e10/specifications",
+    "family": true
+  },
+  "513": {
+    "name": "Canon PowerShot SX740 HS",
+    "url": "https://www.canon-europe.com/media/PowerShot%20SX740%20HS_PR_Spec%20Sheet_EM_Final_tcm13-1705487.pdf#page=1",
+    "family": false
+  },
+  "514": {
+    "name": "OM System Tough TG-7",
+    "url": "https://explore.omsystem.com/us/en/cameras/tough/tg-7",
+    "family": false
+  },
+  "515": {
+    "name": "Ricoh GR IV",
+    "url": "https://www.ricoh-imaging.co.jp/english/products/gr-4/spec/",
+    "family": false
+  },
+  "516": {
+    "name": "Canon PowerShot G7 X Mark III",
+    "url": "https://acc-sfcc-service.canon-europe.com/3637C002/3637C002.html",
+    "family": false
+  },
+  "517": {
+    "name": "Sony Cyber-shot RX100 VII",
+    "url": "https://www.sony.com/electronics/support/compact-cameras-dsc-rx-series/dsc-rx100m7/specifications",
+    "family": false
+  },
+  "518": {
+    "name": "Fujifilm X half White",
+    "url": "https://shopusa.fujifilm-x.com/x-half-x-half/",
+    "family": false
+  },
+  "341": {
+    "name": "DJI Osmo Action 4 Adventure Combo",
+    "url": "https://www.dji.com/osmo-action-4/specs",
+    "family": true
+  },
+  "342": {
+    "name": "DJI Osmo Action 5 Pro Standard Combo",
+    "url": "https://www.dji.com/osmo-action-5-pro/specs",
+    "family": true
+  },
+  "519": {
+    "name": "DJI Osmo Pocket 3 Creator Combo",
+    "url": "https://www.dji.com/osmo-pocket-3/specs",
+    "family": true
+  },
+  "520": {
+    "name": "DJI Osmo Action 3 Adventure Combo",
+    "url": "https://www.dji.com/osmo-action-3/specs",
+    "family": true
+  },
+  "521": {
+    "name": "DJI Osmo 360 Standard Combo",
+    "url": "https://www.dji.com/360/specs",
+    "family": true
+  },
+  "522": {
+    "name": "DJI Osmo Nano 64GB",
+    "url": "https://www.dji.com/nano/specs",
+    "family": true
+  },
+  "523": {
+    "name": "DJI Osmo Action 6 Standard Combo",
+    "url": "https://www.dji.com/osmo-action-6/specs",
+    "family": true
+  },
+  "524": {
+    "name": "DJI Osmo Pocket 4P Standard Combo",
+    "url": "https://www.dji.com/au/osmo-pocket-4p/specs?set_region=AU",
+    "family": true
+  },
+  "343": {
+    "name": "DJI Flip + RC-N3",
+    "url": "https://www.dji.com/flip/specs?set_region=US",
+    "family": true
+  },
+  "344": {
+    "name": "DJI Air 3S + RC-N3",
+    "url": "https://www.dji.com/air-3s/specs?set_region=US",
+    "family": true
+  },
+  "525": {
+    "name": "DJI Neo 2",
+    "url": "https://www.dji.com/uk/neo-2/specs?set_region=GB&site=brandsite",
+    "family": false
+  },
+  "526": {
+    "name": "DJI Mini 5 Pro",
+    "url": "https://www.dji.com/uk/mini-5-pro/specs?set_region=GB&site=brandsite",
+    "family": false
+  },
+  "527": {
+    "name": "DJI Mavic 4 Pro",
+    "url": "https://www.dji.com/uk/mavic-4-pro/specs?set_region=GB&site=brandsite",
+    "family": false
+  },
+  "528": {
+    "name": "DJI Mavic 3 Pro + DJI RC",
+    "url": "https://www.dji.com/mavic-3-pro/specs",
+    "family": true
+  },
+  "529": {
+    "name": "DJI Avata 360 Fly More Combo",
+    "url": "https://www.dji.com/uk/avata-360/specs?set_region=GB",
+    "family": true
+  },
+  "530": {
+    "name": "DJI Lito X1 + RC-N3",
+    "url": "https://www.dji.com/ca/lito-x1/specs?set_region=CA",
+    "family": true
+  },
+  "345": {
+    "name": "Sony DualSense Starlight Blue",
+    "url": "https://direct.playstation.com/en-us/buy-accessories/dualsense-wireless-controller-starlight-blue-for-ps5-pc-mac-mobile",
+    "family": false
+  },
+  "346": {
+    "name": "Razer Wolverine V3 Tournament Edition White",
+    "url": "https://www.razer.com/console-controllers/razer-wolverine-v3-tournament-edition",
+    "family": false
+  },
+  "531": {
+    "name": "Razer Wolverine V3 Pro 8K PC",
+    "url": "https://www.razer.com/newsroom/product-news/razer-wolverine-v3-pro-8k-pc",
+    "family": false
+  },
+  "532": {
+    "name": "Razer Raiju V3 Pro White",
+    "url": "https://www.razer.com/newsroom/product-news/razer-unveils-raiju-v3-pro-the-elite-esports-controller-for-playstation5",
+    "family": false
+  },
+  "533": {
+    "name": "Flydigi Dune Fox White",
+    "url": "https://shops.flydigi.com/pages/flydigi-dune-fox-gaming-controller-user-manual",
+    "family": false
+  },
+  "534": {
+    "name": "Flydigi Direwolf 4 White",
+    "url": "https://shops.flydigi.com/pages/flydigi-user-manual",
+    "family": false
+  },
+  "535": {
+    "name": "Flydigi Apex 5 White",
+    "url": "https://shops.flydigi.com/products/apex5",
+    "family": true
+  },
+  "536": {
+    "name": "Flydigi Apex 6 Pro Haptics Elite White",
+    "url": "https://shops.flydigi.com/pages/declaration-of-conformity-eu",
+    "family": true
+  },
+  "347": {
+    "name": "Logitech G502 LIGHTSPEED Wireless",
+    "url": "https://www.logitechg.com/en-gb/shop/p/g502-lightspeed-wireless-gaming-mouse",
+    "family": false
+  },
+  "348": {
+    "name": "Logitech G102 LIGHTSYNC Black",
+    "url": "https://www.logitechg.com/en-in/shop/p/g102-lightsync-rgb-gaming-mouse.910-005802",
+    "family": false
+  },
+  "537": {
+    "name": "ASUS ROG Strix Impact III",
+    "url": "https://rog.asus.com/us/mice-mouse-pads/mice/ambidextrous/rog-strix-impact-iii-model/spec/",
+    "family": false
+  },
+  "538": {
+    "name": "ASUS TUF M3 Gen II",
+    "url": "https://www.asus.com/ph/accessories/mice-and-mouse-pads/tuf-gaming/asus-tuf-gaming-m3-gen-ii/techspec/",
+    "family": false
+  },
+  "539": {
+    "name": "Razer Basilisk V3",
+    "url": "https://www.razer.com/eu-en/gaming-mice/Razer-Basilisk-V3/RZ01-04000100-R3M1",
+    "family": false
+  },
+  "540": {
+    "name": "Logitech G304",
+    "url": "https://www.logitechg.com/en-ph/shop/p/g304-lightspeed-wireless-gaming-mouse.910-005284",
+    "family": false
+  },
+  "541": {
+    "name": "Corsair Katar PRO",
+    "url": "https://www.corsair.com/eu/en/p/gaming-mouse/ch-930c011-eu/katar-pro-ultra-light-gaming-mouse-eu-ch-930c011-eu",
+    "family": false
+  },
+  "542": {
+    "name": "Corsair Harpoon RGB",
+    "url": "https://www.corsair.com/us/en/p/revival-series/ch-9311011-na-rv/harpoon-rgb-wireless-gaming-mouse-revival-series-ch-9311011-na-rv?position=4&queryID=68ff41c2dddb80e698d19233f8f5d874",
+    "family": false
+  },
+  "349": {
+    "name": "ASUS ROG Xbox Ally RC73YA-NH002W",
+    "url": "https://rog.asus.com/gr/gaming-handhelds/rog-ally/rog-xbox-ally-2025/spec/?config=90NV00G1-M00090",
+    "family": true
+  },
+  "350": {
+    "name": "MSI Claw 8 AI+ A2VM-079VN",
+    "url": "https://www.msi.com/news/detail/MSI-s-New-Claw-8-AI----Claw-7-AI--Handheld-with-Powerful-Performance-and-Low-Power-Consumption--Available-Now--145096",
+    "family": true
+  },
+  "543": {
+    "name": "MSI Claw A8 BZ2EM-008VN",
+    "url": "https://storage-asset.msi.com/excelSku/vn/hh/Claw%20A8%20BZ2EM%20%28008VN%29.pdf#page=1",
+    "family": true
+  },
+  "544": {
+    "name": "MSI Claw A1M",
+    "url": "https://www.msi.com/Handheld/Claw-A1MX/Specification",
+    "family": true
+  },
+  "545": {
+    "name": "Lenovo Legion Go",
+    "url": "https://www.lenovo.com/us/en/p/handheld/legion-go/len106g0001?msockid=16f12f03252366b71c26394824c5677f",
+    "family": true
+  },
+  "546": {
+    "name": "Sony PlayStation 5 Slim CFI-2018A",
+    "url": "https://www.playstation.com/en-sg/support/hardware/manuals/",
+    "family": true
+  },
+  "547": {
+    "name": "Sony PlayStation 5 Standard CFI-1018A",
+    "url": "https://www.playstation.com/content/dam/global_pdc/en-vn/corporate/support/manuals/ps5-docs/CFI-1018A_Safety_Guide_VN.pdf#page=1",
+    "family": false
+  },
+  "548": {
+    "name": "Valve Steam Deck OLED 512GB",
+    "url": "https://www.steamdeck.com/en/tech",
+    "family": true
+  },
+  "351": {
+    "name": "Xiaomi Smart Air Purifier 4 Lite",
+    "url": "https://www.mi.com/global/product/xiaomi-smart-air-purifier-4-lite/specs/",
+    "family": false
+  },
+  "352": {
+    "name": "Xiaomi Robot Vacuum S20",
+    "url": "https://www.mi.com/global/product/xiaomi-robot-vacuum-s20/specs/",
+    "family": false
+  },
+  "549": {
+    "name": "Dreame L10s Ultra Gen 2",
+    "url": "https://global.dreametech.com/products/l10s-ultra-gen-2",
+    "family": false
+  },
+  "550": {
+    "name": "Ecovacs Deebot T90 Pro Omni",
+    "url": "https://www.ecovacs.com/us/shop/deebot-robotic-vacuum-cleaner/deebot-t90-pro-omni",
+    "family": false
+  },
+  "551": {
+    "name": "Dreame D20 Ultra",
+    "url": "https://ee.dreametech.com/en/products/d20-ultra",
+    "family": false
+  },
+  "552": {
+    "name": "Dreame X50 Ultra",
+    "url": "https://www.dreametech.com/products/x50-ultra-robot-vacuum",
+    "family": false
+  },
+  "553": {
+    "name": "Xiaomi Robot Vacuum S40C",
+    "url": "https://www.mi.com/global/product/xiaomi-robot-vacuum-s40c/specs/",
+    "family": false
+  },
+  "554": {
+    "name": "Xiaomi Robot Vacuum X20+",
+    "url": "https://www.mi.com/global/product/xiaomi-robot-vacuum-x20-plus/specs/",
+    "family": false
+  },
+  "353": {
+    "name": "Xiaomi Smart Air Fryer 6.5L",
+    "url": "https://www.mi.com/uk/product/xiaomi-smart-air-fryer-6-5-liter/specs/",
+    "family": false
+  },
+  "354": {
+    "name": "Xiaomi Smart Air Fryer Pro 4L",
+    "url": "https://www.mi.com/global/product/xiaomi-smart-air-fryer-pro-4l/",
+    "family": false
+  },
+  "555": {
+    "name": "Xiaomi Smart Multifunctional Rice Cooker 3L",
+    "url": "https://www.mi.com/global/product/xiaomi-smart-multifunctional-rice-cooker/specs/",
+    "family": false
+  },
+  "556": {
+    "name": "Xiaomi Multifunctional Rice Cooker 1.5L",
+    "url": "https://www.mi.com/global/product/xiaomi-multifunctional-rice-cooker/specs/",
+    "family": false
+  },
+  "557": {
+    "name": "Xiaomi Smart Blender",
+    "url": "https://www.mi.com/global/product/xiaomi-smart-blender/specs/",
+    "family": false
+  },
+  "558": {
+    "name": "Xiaomi Microwave Oven 20L",
+    "url": "https://www.mi.com/global/product/xiaomi-microwave-oven/specs/",
+    "family": false
+  },
+  "559": {
+    "name": "Xiaomi Smart Kettle 2 Pro",
+    "url": "https://www.mi.com/global/product/xiaomi-smart-kettle-2-pro/specs/",
+    "family": false
+  },
+  "560": {
+    "name": "Xiaomi Induction Cooker Lite",
+    "url": "https://www.mi.com/global/product/xiaomi-induction-cooker-lite/specs/",
+    "family": false
+  },
+  "355": {
+    "name": "Xiaomi Redmi Watch 5",
+    "url": "https://www.mi.com/es/product/redmi-watch-5/specs/",
+    "family": false
+  },
+  "356": {
+    "name": "Xiaomi Watch S4",
+    "url": "https://www.mi.com/global/product/xiaomi-watch-s4/specs/",
+    "family": false
+  },
+  "561": {
+    "name": "Huawei Watch Fit 5",
+    "url": "https://consumer.huawei.com/cn/wearables/watch-fit5/specs/",
+    "family": false
+  },
+  "562": {
+    "name": "Huawei Watch Fit 5 Pro",
+    "url": "https://consumer.huawei.com/uk/wearables/watch-fit5-pro/specs/",
+    "family": false
+  },
+  "563": {
+    "name": "Samsung Galaxy Watch8 LTE 40mm",
+    "url": "https://www.samsung.com/uk/business/watches/galaxy-watch/galaxy-watch8-40mm-graphite-lte-sm-l325fdaaeua/",
+    "family": true
+  },
+  "564": {
+    "name": "Huawei Watch GT Runner 2",
+    "url": "https://consumer.huawei.com/uk/wearables/watch-gt-runner-2/specs/",
+    "family": false
+  },
+  "565": {
+    "name": "Apple Watch SE 3 GPS 40mm",
+    "url": "https://www.apple.com/apple-watch-se-3/specs/",
+    "family": true
+  },
+  "566": {
+    "name": "Huawei Watch Fit 4",
+    "url": "https://consumer.huawei.com/uk/wearables/watch-fit4/specs/",
+    "family": false
+  },
+  "357": {
+    "name": "Xiaomi Smart Band 9",
+    "url": "https://www.mi.com/global/product/xiaomi-smart-band-9/specs/",
+    "family": false
+  },
+  "358": {
+    "name": "Xiaomi Smart Band 9 Pro",
+    "url": "https://www.mi.com/global/product/xiaomi-smart-band-9-pro/specs/",
+    "family": false
+  },
+  "567": {
+    "name": "Huawei Band 11 Aluminium",
+    "url": "https://consumer.huawei.com/en/wearables/band11/specs/",
+    "family": true
+  },
+  "568": {
+    "name": "Xiaomi Smart Band 10 Pro",
+    "url": "https://www.mi.com/global/product/xiaomi-smart-band-10-pro/specs/",
+    "family": false
+  },
+  "569": {
+    "name": "Huawei Band 11 Pro",
+    "url": "https://consumer.huawei.com/en/wearables/band11-pro/specs/",
+    "family": false
+  },
+  "570": {
+    "name": "Samsung Galaxy Fit3",
+    "url": "https://www.samsung.com/us/support/answer/ANS10004550/",
+    "family": false
+  },
+  "571": {
+    "name": "Huawei Band 9",
+    "url": "https://consumer.huawei.com/co/offer/huawei-destu/band9/specs/",
+    "family": false
+  },
+  "572": {
+    "name": "Xiaomi Smart Band 10",
+    "url": "https://www.mi.com/global/product/xiaomi-smart-band-10/specs/",
+    "family": false
+  }
+}

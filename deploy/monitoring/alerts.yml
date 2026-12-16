@@ -1,0 +1,55 @@
+groups:
+  - name: anh-khoi
+    rules:
+      - alert: ScrapeFailed
+        expr: up == 0
+        for: 1m
+        annotations:
+          summary: 'Prometheus mất kết nối với {{ $labels.job }}'
+      - alert: RedisUnavailable
+        expr: redis_up == 0
+        for: 1m
+        annotations:
+          summary: Redis không phản hồi
+      - alert: QueueBacklog
+        expr: sum(rabbitmq_queue_messages_ready) > 50
+        for: 2m
+        annotations:
+          summary: Hơn 50 thông điệp đang chờ xử lý
+      - alert: MissingJavaTelemetry
+        expr: (count(count by (job) (jvm_cpu_count)) or vector(0)) < 8
+        for: 2m
+        annotations:
+          summary: Có dịch vụ Java ngừng gửi số liệu
+      - alert: MissingRabbitConsumers
+        expr: rabbitmq_queue_consumers < 3
+        for: 1m
+        annotations:
+          summary: Thiếu consumer xử lý đơn hàng, kho hoặc email
+      - alert: GatewayServerErrors
+        expr: |
+          sum(rate(http_server_request_duration_seconds_count{job="api-gateway",http_response_status_code=~"5.."}[5m]))
+          / sum(rate(http_server_request_duration_seconds_count{job="api-gateway"}[5m])) > 0.05
+        for: 2m
+        annotations:
+          summary: Tỷ lệ lỗi 5xx của Gateway công khai vượt 5%
+      - alert: LogDeliveryFailed
+        expr: sum(increase(loki_write_dropped_entries_total[5m])) > 0
+        for: 1m
+        annotations:
+          summary: Alloy đã bỏ bản ghi khi chuyển log sang Loki
+      - alert: EmailDeliveryFailed
+        expr: sum(increase(alertmanager_notifications_failed_total{integration="email"}[10m])) > 0
+        for: 1m
+        annotations:
+          summary: Alertmanager gửi email thất bại, cần kiểm tra kết nối SMTP
+      - alert: CircuitRejectingTraffic
+        expr: sum by (job, operation) (increase(shop_circuit_rejected_total[1m])) > 0
+        for: 2m
+        annotations:
+          summary: '{{ $labels.job }} liên tục chặn yêu cầu tới {{ $labels.operation }}'
+      - alert: RateLimiterUnavailable
+        expr: sum by(job) (increase(shop_gateway_limit_total{decision=~"bypass|unavailable"}[1m])) > 0
+        for: 2m
+        annotations:
+          summary: '{{ $labels.job }} liên tục gặp lỗi khi kiểm tra hạn mức Redis'

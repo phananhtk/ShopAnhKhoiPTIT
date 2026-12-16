@@ -1,0 +1,18 @@
+{{ define "ak.subject" }}[Anh Khôi] {{ if eq .Status "firing" }}Cảnh báo{{ else }}Đã khôi phục{{ end }} · {{ .GroupLabels.alertname }}{{ end }}
+{{ define "ak.body" }}
+<div style="font-family:Arial,sans-serif;background:#f1f5f9;padding:28px;color:#102747">
+  <div style="max-width:600px;margin:auto;background:white;border-radius:14px;overflow:hidden">
+    <div style="padding:20px 26px;background:#123995;color:white;font-size:18px"><b>ANH KHÔI</b> &nbsp; / &nbsp; Giám sát hệ thống</div>
+    <div style="padding:26px">
+      {{ if eq .Status "firing" }}<h2 style="color:#b42318">Sự cố cần kiểm tra</h2>{{ else }}<h2 style="color:#08774d">Hệ thống đã khôi phục</h2>{{ end }}
+      {{ range .Alerts }}
+        <p><b>{{ .Annotations.summary }}</b></p>
+        <p>{{ .Labels.alertname }} {{ with .Labels.job }} · {{ . }}{{ end }} {{ with .Labels.instance }} · {{ . }}{{ end }}</p>
+        <p>Bắt đầu lúc {{ .StartsAt.Format "15:04:05 02/01/2006 MST" }}<br>
+        {{ if eq .Status "resolved" }}Khôi phục lúc {{ .EndsAt.Format "15:04:05 02/01/2006 MST" }}{{ end }}</p>
+      {{ end }}
+      <p style="color:#54647a">Mở Grafana trên máy chủ Anh Khôi để kiểm tra biểu đồ và nhật ký liên quan.</p>
+    </div>
+  </div>
+</div>
+{{ end }}

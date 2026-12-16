@@ -1,0 +1,340 @@
+name: mach-shop
+x-telemetry: &telemetry
+  JDK_JAVA_OPTIONS: "-javaagent:/opt/otel.jar -XX:+UseSerialGC -XX:ReservedCodeCacheSize=64m"
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+  OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+  OTEL_LOGS_EXPORTER: otlp
+  OTEL_METRIC_EXPORT_INTERVAL: "10000"
+  OTEL_BSP_SCHEDULE_DELAY: "1500"
+  OTEL_TRACES_SAMPLER: parentbased_traceidratio
+  OTEL_TRACES_SAMPLER_ARG: "${TRACE_RATIO:-1.0}"
+  OTEL_PROPAGATORS: tracecontext
+  OTEL_INSTRUMENTATION_JDBC_STATEMENT_SANITIZER_ENABLED: "true"
+  OTEL_INSTRUMENTATION_SPRING_SCHEDULING_ENABLED: "false"
+
+services:
+  loki:
+    build: {context: ./deploy/monitoring, target: loki}
+    command: ["-config.file=/etc/loki/anhkhoi.yml"]
+    networks: [metrics]
+    environment: {GOMEMLIMIT: 160MiB, GOMAXPROCS: "2"}
+    volumes: [loki-data:/loki]
+    restart: unless-stopped
+  alloy:
+    build: {context: ./deploy/monitoring, target: alloy}
+    command: ["run", "--disable-reporting", "--server.http.listen-addr=0.0.0.0:12345", "/etc/alloy/config.alloy"]
+    networks: [metrics]
+    environment: {GOMEMLIMIT: 112MiB, GOMAXPROCS: "2"}
+    restart: unless-stopped
+  alertmanager:
+    build: {context: ./deploy/monitoring, target: alertmanager}
+    networks: [metrics, default]
+    environment:
+      SMTP_HOST: ${SMTP_HOST:-mailpit}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      ALERT_TO: ${ALERT_TO:-}
+      GOMEMLIMIT: 64MiB
+      GOMAXPROCS: "2"
+    tmpfs:
+      - /tmp:mode=1777,size=4m
+    volumes: [alert-data:/alertmanager]
+    restart: unless-stopped
+  prometheus:
+    build: {context: ./deploy/monitoring, target: prometheus}
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=3d
+      - --storage.tsdb.retention.size=384MB
+      - --enable-feature=exemplar-storage
+    networks: [metrics, events]
+    environment: {GOMEMLIMIT: 180MiB, GOMAXPROCS: "2"}
+    volumes: [prom-data:/prometheus]
+    restart: unless-stopped
+  redis-exporter:
+    image: oliver006/redis_exporter:v1.77.0
+    environment:
+      REDIS_ADDR: redis://redis:6379
+    networks: [cache, metrics]
+    restart: unless-stopped
+  grafana:
+    build: {context: ./deploy/monitoring, target: grafana}
+    networks: [metrics, dashboard]
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?Set GRAFANA_PASSWORD in .env}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/boards/shop.json
+      GOMEMLIMIT: 192MiB
+      GOMAXPROCS: "2"
+    volumes: [grafana-data:/var/lib/grafana]
+    restart: unless-stopped
+  tempo:
+    build: {context: ./deploy/monitoring, target: tempo}
+    command: ["-config.file=/etc/tempo.yml"]
+    networks: [metrics]
+    environment: {GOMEMLIMIT: 192MiB, GOMAXPROCS: "2"}
+    volumes: [tempo-data:/var/tempo]
+    restart: unless-stopped
+  otel-collector:
+    build: {context: ./deploy/monitoring, target: collector}
+    command: ["--config=/etc/otelcol-contrib/config.yaml"]
+    networks: [default, search-api, metrics]
+    environment: {GOMEMLIMIT: 128MiB, GOMAXPROCS: "2"}
+    restart: unless-stopped
+  postgres:
+    build: ./db
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      IDENTITY_PASSWORD: ${IDENTITY_PASSWORD}
+      CATALOG_PASSWORD: ${CATALOG_PASSWORD}
+      ORDER_PASSWORD: ${ORDER_PASSWORD}
+      CONFIG_PASSWORD: ${CONFIG_PASSWORD}
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "PGPASSWORD=$$CONFIG_PASSWORD psql -h 127.0.0.1 -U config_app -d config_db -Atc 'select count(*) from services_config' | grep -Eq '^[2-9]|^[1-9][0-9]+'"]
+      interval: 3s
+      retries: 40
+  discovery-server:
+    build:
+      context: .
+      args: {APP: discovery-server}
+    environment:
+      <<: *telemetry
+      OTEL_SERVICE_NAME: discovery-server
+      JAVA_TOOL_OPTIONS: "-Xmx280m -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1"
+      SPRING_PROFILES_ACTIVE: docker,local
+    ports: ["127.0.0.1:8761:8761"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8761/ | grep -qi Eureka"]
+      interval: 4s
+      retries: 40
+  config-server:
+    build:
+      context: .
+      args: {APP: config-server}
+    environment:
+      <<: *telemetry
+      OTEL_SERVICE_NAME: config-server
+      JAVA_TOOL_OPTIONS: "-Xmx280m -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1"
+      SPRING_PROFILES_ACTIVE: jdbc
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/config_db
+      SPRING_DATASOURCE_USERNAME: config_app
+      SPRING_DATASOURCE_PASSWORD: ${CONFIG_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8888/catalog-service/local/main | grep -qi default-page-size"]
+      interval: 4s
+      retries: 40
+    depends_on:
+      postgres: {condition: service_healthy}
+  rate-redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--maxmemory", "32mb", "--maxmemory-policy", "noeviction", "--save", "", "--appendonly", "no"]
+    networks: [limits]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 2s
+      retries: 10
+  api-gateway:
+    networks: [default, public-edge, limits]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/api/categories >/dev/null && curl -fsS http://localhost:8080/api/stock/1 >/dev/null && curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/api/me | grep -q 401"]
+      interval: 5s
+      retries: 40
+    build:
+      context: .
+      args: {APP: api-gateway}
+    environment:
+      <<: *telemetry
+      OTEL_SERVICE_NAME: api-gateway
+      SHOP_LIMITS_SEARCH: "${SHOP_LIMITS_SEARCH:-30,50}"
+      JAVA_TOOL_OPTIONS: "-Xmx280m -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1"
+      SPRING_PROFILES_ACTIVE: docker,local
+    ports: ["127.0.0.1:8090:8080"]
+    depends_on:
+      rate-redis: {condition: service_healthy}
+      discovery-server: {condition: service_healthy}
+  mailpit:
+    image: axllent/mailpit:v1.27.8
+    ports: ["127.0.0.1:8025:8025"]
+  identity-service:
+    build:
+      context: .
+      args: {APP: identity-service}
+    environment:
+      <<: *telemetry
+      OTEL_SERVICE_NAME: identity-service
+      JAVA_TOOL_OPTIONS: "-Xmx280m -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1"
+      SPRING_PROFILES_ACTIVE: docker,local
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/identity_db
+      SPRING_DATASOURCE_USERNAME: identity_app
+      SPRING_DATASOURCE_PASSWORD: ${IDENTITY_PASSWORD}
+      MFA_KEY: ${MFA_KEY:?Generate MFA_KEY with openssl rand -base64 32}
+      SHOP_URL: ${SHOP_URL:-http://localhost:5173}
+      SMTP_HOST: ${SMTP_HOST:-mailpit}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_AUTH: ${SMTP_AUTH:-false}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-false}
+      SMTP_FROM: ${SMTP_FROM:-no-reply@anhkhoi.test}
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      postgres: {condition: service_healthy}
+      discovery-server: {condition: service_healthy}
+  opensearch:
+    image: opensearchproject/opensearch:2.19.3
+    networks: [search-data]
+    environment:
+      discovery.type: single-node
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      DISABLE_SECURITY_PLUGIN: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms384m -Xmx384m -XX:ActiveProcessorCount=2"
+    volumes:
+      - search-index:/usr/share/opensearch/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9200/_cluster/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  search-service:
+    build:
+      context: .
+      args: {APP: search-service}
+    environment:
+      <<: *telemetry
+      OTEL_SERVICE_NAME: search-service
+      JAVA_TOOL_OPTIONS: "-Xmx160m -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1"
+    networks: [search-api, search-data]
+    depends_on: [opensearch]
+  redis:
+    image: redis:7.4-alpine
+    networks: [cache]
+    command: ["redis-server", "--maxmemory", "96mb", "--maxmemory-policy", "allkeys-lru", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+  catalog-service:
+    networks: [default, search-api, cache]
+    build:
+      context: .
+      args: {APP: catalog-service}
+    environment:
+      <<: *telemetry
+      OTEL_SERVICE_NAME: catalog-service
+      JAVA_TOOL_OPTIONS: "-Xmx280m -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1"
+      SPRING_PROFILES_ACTIVE: docker,local
+      EUREKA_INSTANCE_HOSTNAME: catalog-service
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_CONNECT_TIMEOUT: 300ms
+      SPRING_DATA_REDIS_TIMEOUT: 250ms
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/catalog_db
+      SPRING_DATASOURCE_USERNAME: catalog_app
+      SPRING_DATASOURCE_PASSWORD: ${CATALOG_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      config-server: {condition: service_healthy}
+      discovery-server: {condition: service_healthy}
+  invoice-renderer:
+    build: ./invoice-renderer
+    restart: unless-stopped
+  rabbitmq:
+    image: rabbitmq:4.1-alpine
+    hostname: rabbitmq
+    networks: [events]
+    environment:
+      RABBITMQ_DEFAULT_USER: anhkhoi
+      RABBITMQ_DEFAULT_PASS: ${RABBIT_PASSWORD:?Set RABBIT_PASSWORD in .env}
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: "+S 2:2"
+    volumes:
+      - rabbit-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 15s
+      timeout: 8s
+      retries: 8
+  order-service:
+    networks: [default, events]
+    build:
+      context: .
+      args: {APP: order-service}
+    environment:
+      <<: *telemetry
+      OTEL_SERVICE_NAME: order-service
+      JAVA_TOOL_OPTIONS: "-Xmx280m -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1"
+      SPRING_PROFILES_ACTIVE: docker,local
+      EUREKA_INSTANCE_HOSTNAME: order-service
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_USERNAME: anhkhoi
+      SPRING_RABBITMQ_PASSWORD: ${RABBIT_PASSWORD}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/order_db
+      SPRING_DATASOURCE_USERNAME: order_app
+      SPRING_DATASOURCE_PASSWORD: ${ORDER_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      invoice-renderer: {condition: service_started}
+      config-server: {condition: service_healthy}
+      discovery-server: {condition: service_healthy}
+  frontend:
+    networks: [public-edge]
+    build: ./frontend
+    ports: ["127.0.0.1:5173:80"]
+    depends_on:
+      api-gateway: {condition: service_healthy}
+  internal-api-gateway:
+    build:
+      context: .
+      args: {APP: api-gateway}
+    environment:
+      <<: *telemetry
+      OTEL_SERVICE_NAME: internal-api-gateway
+      JAVA_TOOL_OPTIONS: "-Xmx256m -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1"
+      SPRING_PROFILES_ACTIVE: docker,local,internal
+    networks: [default, admin-edge, limits]
+    depends_on:
+      rate-redis: {condition: service_healthy}
+      discovery-server: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/api/admin/orders | grep -q 401"]
+      interval: 5s
+      retries: 40
+  admin-frontend:
+    build:
+      context: ./frontend
+      args: {SITE: admin}
+    networks: [admin-edge]
+    ports: ["127.0.0.1:5174:80"]
+    depends_on:
+      internal-api-gateway: {condition: service_healthy}
+networks:
+  limits: {internal: true}
+  metrics: {internal: true}
+  dashboard: {}
+  events: {internal: true}
+  cache: {internal: true}
+  search-api: {internal: true}
+  search-data: {internal: true}
+  public-edge: {}
+  admin-edge: {}
+volumes:
+  alert-data:
+  loki-data:
+  grafana-data:
+  prom-data:
+  tempo-data:
+  rabbit-data:
+  search-index:
+  data:

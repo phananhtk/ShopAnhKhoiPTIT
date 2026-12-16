@@ -1,0 +1,80 @@
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 144
+    spike_limit_mib: 32
+  # Drop exception events and retain only the attributes used by operators.
+  filter/requests:
+    error_mode: propagate
+    traces:
+      span:
+        - 'kind != SPAN_KIND_SERVER and kind != SPAN_KIND_CONSUMER'
+  filter/events:
+    error_mode: propagate
+    traces:
+      spanevent: ['true']
+  transform/privacy:
+    error_mode: propagate
+    trace_statements:
+      - context: resource
+        statements:
+          - keep_keys(attributes, ["service.name","service.version","telemetry.sdk.language"])
+      - context: span
+        statements:
+          - keep_keys(attributes, ["http.request.method","http.response.status_code","http.route","db.system","db.system.name","db.operation","db.operation.name","messaging.system","messaging.destination.name","messaging.operation.type","server.address","network.protocol.version"])
+          - set(status.message, "")
+    log_statements:
+      - context: resource
+        statements:
+          - keep_keys(attributes, ["service.name"])
+      - context: log
+        statements:
+          - keep_keys(attributes, [])
+          - set(body, "[non-text log]") where not IsString(body)
+          - set(body, "[redacted]") where IsMatch(body, "(?i)password|secret|bearer|authorization|token|cookie|smtp|otp|@|[0-9]{6}|https?://|[?&][a-z]+=|payload|jdbc:|recipient|address=")
+          - set(body, Concat([body, "trace_id=", trace_id.string], " ")) where trace_id.string != "00000000000000000000000000000000"
+    metric_statements:
+      - context: resource
+        statements:
+          - keep_keys(attributes, ["service.name","service.instance.id"])
+  batch:
+    timeout: 2s
+    send_batch_size: 512
+exporters:
+  otlphttp/alloy:
+    endpoint: http://alloy:4318
+    sending_queue:
+      queue_size: 64
+  prometheus:
+    endpoint: 0.0.0.0:8889
+    metric_expiration: 90s
+    enable_open_metrics: true
+  otlp/tempo:
+    endpoint: tempo:4317
+    tls:
+      insecure: true
+    sending_queue:
+      queue_size: 64
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, filter/events, transform/privacy, batch]
+      exporters: [otlp/tempo]
+    traces/access:
+      receivers: [otlp]
+      processors: [memory_limiter, filter/requests, filter/events, transform/privacy, batch]
+      exporters: [otlphttp/alloy]
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter, transform/privacy, batch]
+      exporters: [otlphttp/alloy]
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter, transform/privacy, batch]
+      exporters: [prometheus]

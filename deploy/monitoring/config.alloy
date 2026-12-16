@@ -1,0 +1,54 @@
+// Receive only sanitized signals from the internal OpenTelemetry Collector.
+otelcol.receiver.otlp "shop" {
+  http {
+    endpoint = "0.0.0.0:4318"
+  }
+  output {
+    logs   = [otelcol.exporter.otlphttp.loki.input]
+    traces = [otelcol.connector.spanlogs.requests.input]
+  }
+}
+
+// Access logs for HTTP handlers and consumers even when the code logs nothing.
+otelcol.connector.spanlogs "requests" {
+  spans             = true
+  roots             = false
+  processes         = false
+  events            = false
+  span_attributes   = ["http.response.status_code", "messaging.destination.name"]
+  output {
+    logs = [otelcol.exporter.loki.requests.input]
+  }
+}
+
+otelcol.exporter.otlphttp "loki" {
+  client {
+    endpoint = "http://loki:3100/otlp"
+  }
+  sending_queue {
+    queue_size = 64
+  }
+}
+
+otelcol.exporter.loki "requests" {
+  forward_to = [loki.process.requests.receiver]
+}
+
+loki.process "requests" {
+  stage.regex {
+    expression = "svc=(?P<service_name>[a-z0-9-]+) "
+  }
+  stage.labels {
+    values = { service_name = "" }
+  }
+  stage.static_labels {
+    values = { source = "request" }
+  }
+  forward_to = [loki.write.shop.receiver]
+}
+
+loki.write "shop" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

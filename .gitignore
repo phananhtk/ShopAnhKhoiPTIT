@@ -1,0 +1,24 @@
+.env
+**/target/
+node_modules/
+dist/
+.DS_Store
+._*
+
+Mach-DoAn.zip
+
+Anh-Khoi-DoAn.zip
+
+.env.*
+!.env.example
+__pycache__/
+
+tmp/pdfs/
+
+# Local reports, rendered invoices and temporary files
+/output/
+/tmp/
+~$*
+*.pem
+*.p12
+*.key

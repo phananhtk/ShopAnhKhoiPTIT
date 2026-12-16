@@ -1,0 +1,62 @@
+services:
+  alertmanager:
+    image: mach-shop-alertmanager
+    environment:
+      SMTP_HOST: mailpit
+      SMTP_USERNAME: ""
+      SMTP_PASSWORD: ""
+      ALERT_TO: ""
+  loki:
+    image: mach-shop-loki
+  alloy:
+    image: mach-shop-alloy
+  grafana:
+    image: mach-shop-grafana
+    ports: !override ["127.0.0.1:13000:3000"]
+  prometheus:
+    image: mach-shop-prometheus
+  tempo:
+    image: mach-shop-tempo
+  otel-collector:
+    image: mach-shop-otel-collector
+  postgres:
+    image: mach-shop-postgres
+  discovery-server:
+    image: mach-shop-discovery-server
+    ports: !reset []
+  config-server:
+    image: mach-shop-config-server
+  api-gateway:
+    image: mach-shop-api-gateway
+    ports: !override ["127.0.0.1:18090:8080"]
+  mailpit:
+    ports: !override ["127.0.0.1:18025:8025"]
+  identity-service:
+    image: mach-shop-identity-service
+    environment:
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      SMTP_AUTH: "false"
+      SMTP_STARTTLS: "false"
+      SMTP_USERNAME: ""
+      SMTP_PASSWORD: ""
+      SMTP_FROM: no-reply@anhkhoi.test
+  invoice-renderer:
+    image: mach-shop-invoice-renderer
+  order-service:
+    image: mach-shop-order-service
+  search-service:
+    image: mach-shop-search-service
+  catalog-service:
+    image: mach-shop-catalog-service
+  frontend:
+    image: mach-shop-frontend
+    ports: !override ["127.0.0.1:15173:80"]
+  internal-api-gateway:
+    image: mach-shop-internal-api-gateway
+    # Allow the isolated MFA tests to reach Identity's own lockout checks.
+    environment:
+      SHOP_LIMITS_STAFF: "60,6000"
+  admin-frontend:
+    image: mach-shop-admin-frontend
+    ports: !override ["127.0.0.1:15174:80"]

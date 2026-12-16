@@ -1,0 +1,7 @@
+[
+  "CLOSED to OPEN",
+  "OPEN to HALF_OPEN",
+  "HALF_OPEN to OPEN",
+  "OPEN to HALF_OPEN",
+  "HALF_OPEN to CLOSED"
+]

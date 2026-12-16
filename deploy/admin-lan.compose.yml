@@ -1,0 +1,12 @@
+# Optional HTTPS entry for the private NIC. All paths resolve from the project root.
+services:
+  admin-lan:
+    build: ./deploy
+    depends_on:
+      admin-frontend: {condition: service_started}
+    networks: [admin-edge]
+    ports:
+      - "${ADMIN_PRIVATE_IP:?Set the private interface IPv4 address}:8443:443"
+    volumes:
+      - ${ADMIN_TLS_DIR:?Set an absolute directory outside the repository}:/etc/nginx/tls:ro
+    restart: unless-stopped

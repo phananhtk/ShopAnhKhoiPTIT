@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: Anh Khoi
+    type: file
+    allowUiUpdates: false
+    options:
+      path: /etc/grafana/boards
