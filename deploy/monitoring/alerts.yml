@@ -22,7 +22,7 @@ groups:
         annotations:
           summary: Có dịch vụ Java ngừng gửi số liệu
       - alert: MissingRabbitConsumers
-        expr: rabbitmq_queue_consumers < 3
+        expr: (count(rabbitmq_detailed_queue_consumers{queue=~"ak[.](order|stock|mail)"} > 0) or vector(0)) < 3
         for: 1m
         annotations:
           summary: Thiếu consumer xử lý đơn hàng, kho hoặc email

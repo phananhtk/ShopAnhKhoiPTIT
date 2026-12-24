@@ -39,7 +39,7 @@ if __name__=='__main__':
         for target in panel['targets']:
             assert query(target['expr']), (panel['title'],target['expr'])
     targets = query('up')
-    assert len(targets)>=9 and all(x['value'][1]=='1' for x in targets)
+    assert len(targets)>=10 and all(x['value'][1]=='1' for x in targets)
     assert len(query('count by(job)(jvm_cpu_count)'))==8
     operations = {s['metric']['operation'] for s in query('shop_circuit_state')}
     assert operations == {'redis','search-read','search-index','catalog-price','invoice-pdf','identity-mail'}

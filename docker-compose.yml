@@ -117,6 +117,7 @@ services:
       interval: 4s
       retries: 40
   config-server:
+    networks: [default, events]
     build:
       context: .
       args: {APP: config-server}
@@ -125,6 +126,9 @@ services:
       OTEL_SERVICE_NAME: config-server
       JAVA_TOOL_OPTIONS: "-Xmx280m -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1"
       SPRING_PROFILES_ACTIVE: jdbc
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_USERNAME: anhkhoi
+      SPRING_RABBITMQ_PASSWORD: ${RABBIT_PASSWORD}
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/config_db
       SPRING_DATASOURCE_USERNAME: config_app
       SPRING_DATASOURCE_PASSWORD: ${CONFIG_PASSWORD}
@@ -226,7 +230,7 @@ services:
       timeout: 3s
       retries: 6
   catalog-service:
-    networks: [default, search-api, cache]
+    networks: [default, search-api, cache, events]
     build:
       context: .
       args: {APP: catalog-service}
@@ -237,6 +241,9 @@ services:
       SPRING_PROFILES_ACTIVE: docker,local
       EUREKA_INSTANCE_HOSTNAME: catalog-service
       EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_USERNAME: anhkhoi
+      SPRING_RABBITMQ_PASSWORD: ${RABBIT_PASSWORD}
       SPRING_DATA_REDIS_HOST: redis
       SPRING_DATA_REDIS_CONNECT_TIMEOUT: 300ms
       SPRING_DATA_REDIS_TIMEOUT: 250ms

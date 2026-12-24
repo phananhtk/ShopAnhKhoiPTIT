@@ -36,8 +36,11 @@ flowchart TB
     I -. đăng ký .-> E
     C -. đăng ký .-> E
     O -. đăng ký và tra cứu .-> E
-    C -->|khi khởi động| F[Config Server 8888]
-    O -->|khi khởi động| F
+    C -->|khi khởi động và khi làm mới| F[Config Server 8888]
+    O -->|khi khởi động và khi làm mới| F
+    F -. sự kiện làm mới .-> Q
+    Q -. springCloudBus .-> C
+    Q -. springCloudBus .-> O
     subgraph pg[PostgreSQL 17]
       ID[(identity_db)]
       CD[(catalog_db)]
@@ -183,4 +186,4 @@ sequenceDiagram
   A->>A: Bind ConfigurationProperties và validate
 ```
 
-Truy vấn JDBC theo profile nhận application, profile, label. Truy vấn không có profile nhận application, label và cố định profile = 'default'. Import bắt buộc và fail-fast giúp phát hiện lỗi kết nối khi khởi động. Giá trị mặc định của trang phải từ 1 đến 100, giới hạn số lượng từ 1 đến 1000. Không tự refresh khi SQL thay đổi. Khởi động lại đúng client để nạp giá trị mới.
+Truy vấn JDBC theo profile nhận application, profile, label. Truy vấn không có profile nhận application, label và cố định profile = 'default'. Import bắt buộc và fail-fast giúp phát hiện lỗi kết nối khi khởi động. Giá trị mặc định của trang phải từ 1 đến 100, giới hạn số lượng từ 1 đến 1000. Sửa SQL chưa làm instance đang chạy thay đổi. Gọi busrefresh tại Config Server để [Spring Cloud Bus](config-bus.md) báo cho mọi instance đọc lại cấu hình qua RabbitMQ, không cần khởi động lại.

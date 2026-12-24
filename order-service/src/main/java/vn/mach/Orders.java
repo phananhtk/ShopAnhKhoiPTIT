@@ -19,9 +19,27 @@ import org.springframework.web.client.*;
 import org.springframework.web.server.ResponseStatusException;
 import tools.jackson.databind.ObjectMapper;
 
+/** Rebound in place by Spring Cloud after a Bus refresh, so it cannot be a record. */
 @ConfigurationProperties("order.checkout")
 @Validated
-record Checkout(@Min(1) @Max(1000) int maxItemsPerOrder) {}
+class Checkout {
+
+  @Min(1)
+  @Max(1000)
+  private volatile int maxItemsPerOrder;
+
+  public int getMaxItemsPerOrder() {
+    return maxItemsPerOrder;
+  }
+
+  /** Rejects bad values before assignment, so a running instance keeps its last good one. */
+  public void setMaxItemsPerOrder(int value) {
+    if (value < 1 || value > 1000) throw new IllegalArgumentException(
+      "max-items-per-order must be between 1 and 1000"
+    );
+    maxItemsPerOrder = value;
+  }
+}
 
 @RestController
 @EnableConfigurationProperties(Checkout.class)
@@ -131,12 +149,13 @@ class Orders {
       return detail(jwt, (Long) old.get("id"));
     }
     long id = ids.getFirst();
+    // Read once: a refresh may change the limit while this request is running.
+    int limit = config.getMaxItemsPerOrder();
     if (
-      r.items.stream().mapToInt(Item::quantity).sum() >
-      config.maxItemsPerOrder()
+      r.items.stream().mapToInt(Item::quantity).sum() > limit
     ) throw new ResponseStatusException(
       BAD_REQUEST,
-      "Tối đa " + config.maxItemsPerOrder() + " sản phẩm mỗi đơn"
+      "Tối đa " + limit + " sản phẩm mỗi đơn"
     );
     var quantities = new TreeMap<Long, Integer>();
     for (var item : r.items)

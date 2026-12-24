@@ -86,7 +86,7 @@ Sơ đồ trên thể hiện các luồng nghiệp vụ chính. [Sơ đồ tri�
 | [Search](search-service/) | Lập chỉ mục và tra cứu ID sản phẩm trong OpenSearch. Catalog lọc theo giá và trạng thái đang bán |
 | [Order](order-service/) | Giao dịch đơn hàng và tồn kho, lịch sử, hóa đơn và tác vụ bất đồng bộ qua RabbitMQ |
 | [Invoice Renderer](invoice-renderer/) | Dựng PDF tiếng Việt bằng Python và ReportLab. Order lưu bản đã tạo |
-| [Eureka](discovery-server/) và [Config Server](config-server/) | Phát hiện dịch vụ và đọc cấu hình từ bảng `services_config` trong `config_db` |
+| [Eureka](discovery-server/) và [Config Server](config-server/) | Phát hiện dịch vụ và đọc cấu hình từ bảng `services_config` trong `config_db`. [Spring Cloud Bus](docs/config-bus.md) cập nhật cấu hình cho mọi instance khi đang chạy |
 | [Giám sát](deploy/monitoring/) | OpenTelemetry, Prometheus, Grafana, Tempo, Loki, Alloy và Alertmanager |
 
 Backend dùng **Java 21, Spring Boot 4.1.3 và Spring Cloud 2025.1.5** trong [dự án Maven đa mô-đun](pom.xml). Một tiến trình PostgreSQL 17 chứa bốn cơ sở dữ liệu riêng cho Identity, Catalog, Order và Config. Mỗi ứng dụng dùng tài khoản riêng. Flyway quản lý thay đổi lược đồ. PostgreSQL vẫn là điểm lỗi chung trên máy demo.
@@ -208,7 +208,7 @@ Chuẩn bị hai tab khách hàng và quản trị, Mailpit, Grafana và một t
 | 1:15–1:50 | 5 | Hoàng Khôi | Tìm Xiaomi, lọc sản phẩm, mở thông số và chọn địa chỉ giao hàng. |
 | 1:50–2:45 | 6 | Cả hai | Đặt COD, ghi lại mã đơn và tổng tiền. Giải thích khóa chống trùng và điều kiện trừ kho. |
 | 2:45–3:25 | 7 | Hoàng Khôi | Xác nhận đúng mã đơn trên Admin. Mở Mailpit, so sánh tổng tiền và mã đơn với PDF đính kèm. |
-| 3:25–4:20 | 8 | Phương Anh | Chạy demo Config Server bên dưới. Trong lúc Catalog khởi động lại, mở Grafana. |
+| 3:25–4:20 | 8 | Phương Anh | Chạy demo Config Server bên dưới. Chỉ ra mọi instance đổi cấu hình mà không khởi động lại, rồi mở Grafana. |
 | 4:20–4:55 | 9 | Phương Anh | Theo dõi một truy vấn qua Gateway, Catalog và Search. Trình bày p95, giới hạn phép đo và hướng kiểm thử tải ghi. |
 | 4:55–5:00 | 10 | Phương Anh | Cảm ơn và nhận câu hỏi. Bấm vào chủ đề trên slide để mở trang trả lời. |
 
@@ -220,13 +220,16 @@ Trên môi trường thử có kích thước trang mặc định là 12, chạy
 sh tests/config.sh
 ```
 
-[Kịch bản](tests/config.sh) gọi `GET /api/products` không truyền `size`, sửa `catalog.pagination.default-page-size` trong bảng `services_config` của `config_db` cho ứng dụng `catalog-service`, profile `local`, nhãn `main`. Sau mỗi lần sửa, script **khởi động lại Catalog** để nạp cấu hình. API sản phẩm có thể gián đoạn ngắn trong lúc này.
+Script sửa `catalog.pagination.default-page-size` và `order.checkout.max-items-per-order` trong bảng `services_config`, gọi `busrefresh` một lần tại Config Server rồi kiểm tra từng instance Catalog và Order. Spring Cloud Bus chuyển sự kiện qua RabbitMQ nên **không cần khởi động lại dịch vụ nào**.
 
 | Kết quả kỳ vọng | Ý nghĩa |
 |---|---|
-| `PASS 12` | Xác nhận cấu hình gốc và số phần tử trang đầu |
-| `PASS 8` | Catalog đã đọc cấu hình mới mà không cần biên dịch lại |
+| `PASS 12` | Mọi instance đang dùng cấu hình gốc |
+| `PASS 8` | Mọi instance đã nhận cấu hình mới khi đang chạy |
 | `PASS 12` | Script đã khôi phục và kiểm tra lại giá trị ban đầu |
+| `PASS không container nào khởi động lại` | Thời điểm khởi động của các container không đổi |
+
+Xem [hướng dẫn demo từng bước với nhiều instance](docs/config-bus.md), gồm cách quan sát hàng đợi của Bus và câu trả lời khi được hỏi thêm.
 
 <a id="kiem-thu"></a>
 
@@ -331,7 +334,7 @@ Cửa hàng dùng `http://127.0.0.1:5173/api`. Các tuyến `/staff/` và `/admi
 |---|---|
 | Kiến trúc và triển khai | [Kiến trúc chi tiết](docs/architecture.md), [Docker Compose](docker-compose.yml), [Khởi tạo dữ liệu](db/init.sh) |
 | Bảo mật | [MFA và Audit Log](docs/admin-security.md), [Admin trong mạng riêng](docs/admin-search.md), [Giới hạn truy cập](docs/rate-limiting.md) |
-| Hiệu năng và độ tin cậy | [Tìm kiếm và Outbox](docs/search.md), [Redis và RabbitMQ](docs/cache-events.md), [Resilience4j và k6](docs/performance/README.md) |
+| Hiệu năng và độ tin cậy | [Tìm kiếm và Outbox](docs/search.md), [Redis và RabbitMQ](docs/cache-events.md), [Spring Cloud Bus](docs/config-bus.md), [Resilience4j và k6](docs/performance/README.md) |
 | Vận hành | [Grafana và truy vết](docs/monitoring.md), [Loki, Alloy và cảnh báo](docs/logging-alerts.md) |
 | Dữ liệu sản phẩm | [Nguồn ảnh và thông số](docs/product-sources.md), [Minh họa tính năng](docs/feature-sources.md), [Đối chiếu với hãng](docs/manufacturer-audit.md) |
 

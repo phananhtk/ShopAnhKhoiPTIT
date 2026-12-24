@@ -39,7 +39,7 @@ flowchart LR
 
 - Agent gắn vào Public Gateway, Internal Gateway, Identity, Catalog, Order, Search, Config Server và Discovery Server. Có thể xem HTTP, CPU và heap của từng JVM. Redis và RabbitMQ cung cấp số liệu riêng. Chưa có số liệu CPU và RAM toàn máy, agent riêng trong dịch vụ PDF hoặc số liệu nội bộ PostgreSQL và OpenSearch.
 - Prometheus lấy số liệu mỗi 10 giây. Dashboard có 22 ô và tự cập nhật sau 10 giây. Lưu tối đa 3 ngày hoặc theo ngưỡng 384 MB của các khối dữ liệu. Tempo lưu trace cục bộ khoảng 24 giờ. File WAL, chỉ mục và dữ liệu đang ghi cũng cần dung lượng đĩa.
-- Chỉ số JVM báo cáo phản ánh số dịch vụ còn phát số liệu trong khoảng 90 giây. HTTP bao gồm cả yêu cầu kiểm tra sức khỏe. Tỷ lệ Redis tính trên số lần đọc khóa trong 5 phút. Độ trễ p95 là ước lượng từ histogram trong 2 phút. RabbitMQ hiển thị số liệu tổng của broker.
+- Chỉ số JVM báo cáo phản ánh số dịch vụ còn phát số liệu trong khoảng 90 giây. HTTP bao gồm cả yêu cầu kiểm tra sức khỏe. Tỷ lệ Redis tính trên số lần đọc khóa trong 5 phút. Độ trễ p95 là ước lượng từ histogram trong 2 phút. RabbitMQ hiển thị số liệu tổng của broker, gồm cả hàng đợi của Spring Cloud Bus. Cảnh báo thiếu consumer chỉ xét ba hàng đợi ak.order, ak.stock và ak.mail.
 - Mười quy tắc theo dõi mất kết nối nguồn, Redis lỗi, hàng đợi hơn 50 thông điệp, thiếu số liệu JVM, thiếu consumer, tỷ lệ 5xx vượt 5%, Alloy bỏ log, lỗi gửi email, Circuit Breaker liên tục chặn lời gọi và lỗi [kiểm tra hạn mức](rate-limiting.md) kéo dài. Prometheus đánh giá mỗi 15 giây. Xem [nhật ký và thông báo qua Gmail](logging-alerts.md).
 - Collector lọc thuộc tính, bỏ sự kiện ngoại lệ, câu SQL, tham số URL và thông báo lỗi trước khi lưu trace. Nhật ký ứng dụng đi qua đường OTLP riêng, có bước lọc dữ liệu nhạy cảm trước khi chuyển sang Alloy. Bản demo mặc định lấy mẫu 100% trace gốc và tôn trọng quyết định lấy mẫu của trace cha. Đặt TRACE_RATIO=0.1 trong .env rồi tạo lại các container Java để lấy mẫu 10% trace gốc. Kiểm soát nguồn traceparent ở biên nếu mở Internet. Các backend giám sát dùng một nút và giao tiếp nội bộ không TLS.
 
@@ -77,4 +77,4 @@ python3 tests/cache.py
 python3 tests/search.py
 ```
 
-Bộ kiểm thử dùng tài khoản Grafana trong .env hoặc biến môi trường GRAFANA_PASSWORD. Chương trình kiểm tra các truy vấn của dashboard, chín nguồn, tám JVM, sau đó gửi truy vấn tìm kiếm có traceparent mới và xác nhận trace xuất hiện trong Tempo qua proxy của Grafana. Nếu OpenSearch đang khởi động, Catalog có thể trả kết quả từ PostgreSQL và trace tạm thời thiếu Search.
+Bộ kiểm thử dùng tài khoản Grafana trong .env hoặc biến môi trường GRAFANA_PASSWORD. Chương trình kiểm tra các truy vấn của dashboard, mười nguồn, tám JVM, sau đó gửi truy vấn tìm kiếm có traceparent mới và xác nhận trace xuất hiện trong Tempo qua proxy của Grafana. Nếu OpenSearch đang khởi động, Catalog có thể trả kết quả từ PostgreSQL và trace tạm thời thiếu Search.

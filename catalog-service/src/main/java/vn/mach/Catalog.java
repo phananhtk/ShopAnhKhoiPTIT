@@ -15,9 +15,27 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+/** Rebound in place by Spring Cloud after a Bus refresh, so it cannot be a record. */
 @ConfigurationProperties("catalog.pagination")
 @Validated
-record Paging(@Min(1) @Max(100) int defaultPageSize) {}
+class Paging {
+
+  @Min(1)
+  @Max(100)
+  private volatile int defaultPageSize;
+
+  public int getDefaultPageSize() {
+    return defaultPageSize;
+  }
+
+  /** Rejects bad values before assignment, so a running instance keeps its last good one. */
+  public void setDefaultPageSize(int value) {
+    if (value < 1 || value > 100) throw new IllegalArgumentException(
+      "default-page-size must be between 1 and 100"
+    );
+    defaultPageSize = value;
+  }
+}
 
 @RestController
 @EnableConfigurationProperties(Paging.class)
@@ -54,7 +72,7 @@ class Catalog {
     @RequestParam(required = false) Integer size,
     @RequestParam(defaultValue = "featured") String sort
   ) {
-    int limit = size == null ? config.defaultPageSize() : size;
+    int limit = size == null ? config.getDefaultPageSize() : size;
     if (
       limit < 1 || limit > 100 || page < 0 || min < 0 || max < min
     ) throw new ResponseStatusException(

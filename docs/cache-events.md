@@ -10,7 +10,7 @@ grep -q '^RABBIT_PASSWORD=' .env || printf '\nRABBIT_PASSWORD=%s\n' "$(openssl r
 docker compose up -d --build
 ```
 
-Catalog dùng Redis trên mạng cache. Hai Gateway dùng [Redis riêng cho hạn mức](rate-limiting.md) trên mạng limits. RabbitMQ chỉ nối với Order qua mạng events. Cả hai đều không công bố cổng ra máy chủ. Bản demo chỉ dùng một nút cho mỗi dịch vụ. Khi đưa lên môi trường thật, cần tài khoản và mật khẩu riêng, TLS, giám sát bộ nhớ và dung lượng đĩa, chính sách lưu lịch sử cùng phương án chịu lỗi.
+Catalog dùng Redis trên mạng cache. Hai Gateway dùng [Redis riêng cho hạn mức](rate-limiting.md) trên mạng limits. RabbitMQ nằm trên mạng events, dùng cho sự kiện đơn hàng của Order và [Spring Cloud Bus](config-bus.md) giữa Config Server, Catalog và Order. Cả hai đều không công bố cổng ra máy chủ. Bản demo chỉ dùng một nút cho mỗi dịch vụ. Khi đưa lên môi trường thật, cần tài khoản và mật khẩu riêng, TLS, giám sát bộ nhớ và dung lượng đĩa, chính sách lưu lịch sử cùng phương án chịu lỗi.
 
 ## Đọc dữ liệu cửa hàng
 

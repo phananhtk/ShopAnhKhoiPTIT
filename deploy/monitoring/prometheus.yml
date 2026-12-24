@@ -14,6 +14,13 @@ scrape_configs:
   - job_name: rabbitmq
     static_configs:
       - targets: ['rabbitmq:15692']
+  # Per-queue consumers. The totals above also count Spring Cloud Bus subscribers.
+  - job_name: rabbitmq-queues
+    metrics_path: /metrics/detailed
+    params:
+      family: [queue_consumer_count]
+    static_configs:
+      - targets: ['rabbitmq:15692']
   - job_name: redis
     static_configs:
       - targets: ['redis-exporter:9121']
