@@ -8,17 +8,17 @@ Anh Khôi là cửa hàng điện tử xây dựng theo kiến trúc **microserv
 
 Đồ án tập trung vào hai tình huống dễ gây sai lệch dữ liệu. Nếu khách bấm đặt hàng hai lần, hệ thống cần nhận ra yêu cầu lặp. Nếu hai khách cùng mua chiếc cuối cùng, hệ thống chỉ được bán cho một người.
 
-[**Tải tài liệu v2**](#tai-lieu) · [Kiến trúc](#kien-truc) · [Cài đặt](#cai-dat) · [Demo 5 phút](#demo) · [Kiểm thử](#kiem-thu) · [Tra cứu API](#api)
+[**Tải tài liệu**](#tai-lieu) · [Kiến trúc](#kien-truc) · [Cài đặt](#cai-dat) · [Demo 5 phút](#demo) · [Kiểm thử](#kiem-thu) · [Tra cứu API](#api)
 
 <a id="tai-lieu"></a>
 
-## Tài liệu nộp và bảo vệ phiên bản v2
+## Tài liệu nộp và bảo vệ
 
 | Tài liệu | Nội dung | Tải trực tiếp |
 |---|---|---|
-| [Báo cáo Word](output/doc/Bao-cao-PTIT-Anh-Khoi-v2.docx) | Bản chỉnh sửa, gồm phân công, đặc tả, kiến trúc, UML, mẫu thiết kế và kiểm thử | [Tải DOCX](https://raw.githubusercontent.com/phananhtk/ShopAnhKhoiPTIT/main/output/doc/Bao-cao-PTIT-Anh-Khoi-v2.docx) |
-| [Báo cáo PDF](output/pdf/Bao-cao-PTIT-Anh-Khoi-v2.pdf) | 26 trang, có mục lục, tài liệu tham khảo và phụ lục | [Tải PDF](https://raw.githubusercontent.com/phananhtk/ShopAnhKhoiPTIT/main/output/pdf/Bao-cao-PTIT-Anh-Khoi-v2.pdf) |
-| [PowerPoint bảo vệ](output/slides/Anh-Khoi-PTIT-v2.pptx) | 7 slide trình bày trong 5 phút, 6 slide với 12 câu hỏi phản biện và câu trả lời | [Tải PPTX](https://raw.githubusercontent.com/phananhtk/ShopAnhKhoiPTIT/main/output/slides/Anh-Khoi-PTIT-v2.pptx) |
+| [Báo cáo Word v2](output/doc/Bao-cao-PTIT-Anh-Khoi-v2.docx) | Bản chỉnh sửa, gồm phân công, đặc tả, kiến trúc, UML, mẫu thiết kế và kiểm thử | [Tải DOCX](https://raw.githubusercontent.com/phananhtk/ShopAnhKhoiPTIT/main/output/doc/Bao-cao-PTIT-Anh-Khoi-v2.docx) |
+| [Báo cáo PDF v2](output/pdf/Bao-cao-PTIT-Anh-Khoi-v2.pdf) | 26 trang, có mục lục, tài liệu tham khảo và phụ lục | [Tải PDF](https://raw.githubusercontent.com/phananhtk/ShopAnhKhoiPTIT/main/output/pdf/Bao-cao-PTIT-Anh-Khoi-v2.pdf) |
+| [PowerPoint bảo vệ v3](output/slides/Anh-Khoi-PTIT-v3.pptx) | 10 slide trình bày trong 5 phút, gồm kiến trúc tổng thể, mô hình triển khai và công nghệ sử dụng. 6 slide với 12 câu hỏi phản biện và câu trả lời | [Tải PPTX](https://raw.githubusercontent.com/phananhtk/ShopAnhKhoiPTIT/main/output/slides/Anh-Khoi-PTIT-v3.pptx) |
 
 Mở **Ghi chú** trong PowerPoint để xem lời dẫn và thời lượng của từng thành viên. Nếu trình duyệt mở PDF trong tab mới, chọn biểu tượng tải xuống để lưu tệp.
 
@@ -199,14 +199,18 @@ Dùng `docker compose stop` để tạm dừng và `docker compose start` để 
 
 Chuẩn bị hai tab khách hàng và quản trị, Mailpit, Grafana và một terminal ở thư mục dự án. Dùng dữ liệu thử, kiểm tra sản phẩm còn hàng và đăng nhập MFA trước khi chia sẻ màn hình.
 
-| Thời gian | Người trình bày | Thao tác và điểm cần chứng minh |
-|---|---|---|
-| 0:00–0:40 | Phương Anh | Đặt câu hỏi về hai khách cùng mua sản phẩm cuối. Chỉ hai Gateway và giải thích vì sao Order quản lý cả tồn kho. |
-| 0:40–1:25 | Hoàng Khôi | Tìm Xiaomi, lọc sản phẩm, mở thông số và chọn địa chỉ giao hàng. |
-| 1:25–2:30 | Cả hai | Đặt COD, ghi lại mã đơn và tổng tiền. Giải thích khóa chống trùng và điều kiện trừ kho. |
-| 2:30–3:15 | Hoàng Khôi | Xác nhận đúng mã đơn trên Admin. Mở Mailpit, so sánh tổng tiền và mã đơn với PDF đính kèm. |
-| 3:15–4:20 | Phương Anh | Chạy demo Config Server bên dưới. Trong lúc Catalog khởi động lại, mở Grafana. |
-| 4:20–5:00 | Phương Anh | Theo dõi một truy vấn qua Gateway, Catalog và Search. Trình bày p95, giới hạn phép đo và hướng kiểm thử tải ghi. |
+| Thời gian | Slide | Người trình bày | Thao tác và điểm cần chứng minh |
+|---|---:|---|---|
+| 0:00–0:15 | 1 | Phương Anh | Đặt câu hỏi về hai khách cùng mua sản phẩm cuối. |
+| 0:15–0:40 | 2 | Phương Anh | Chỉ hai Gateway và bốn dịch vụ. Giải thích vì sao Order quản lý cả tồn kho. |
+| 0:40–1:00 | 3 | Phương Anh | Trình bày mô hình triển khai với 25 container, các mạng Docker và những cổng được công bố. |
+| 1:00–1:15 | 4 | Hoàng Khôi | Giới thiệu nhanh công nghệ theo từng lớp. |
+| 1:15–1:50 | 5 | Hoàng Khôi | Tìm Xiaomi, lọc sản phẩm, mở thông số và chọn địa chỉ giao hàng. |
+| 1:50–2:45 | 6 | Cả hai | Đặt COD, ghi lại mã đơn và tổng tiền. Giải thích khóa chống trùng và điều kiện trừ kho. |
+| 2:45–3:25 | 7 | Hoàng Khôi | Xác nhận đúng mã đơn trên Admin. Mở Mailpit, so sánh tổng tiền và mã đơn với PDF đính kèm. |
+| 3:25–4:20 | 8 | Phương Anh | Chạy demo Config Server bên dưới. Trong lúc Catalog khởi động lại, mở Grafana. |
+| 4:20–4:55 | 9 | Phương Anh | Theo dõi một truy vấn qua Gateway, Catalog và Search. Trình bày p95, giới hạn phép đo và hướng kiểm thử tải ghi. |
+| 4:55–5:00 | 10 | Phương Anh | Cảm ơn và nhận câu hỏi. Bấm vào chủ đề trên slide để mở trang trả lời. |
 
 ### Demo Config Server
 
