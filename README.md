@@ -16,8 +16,8 @@ Anh Khôi là cửa hàng điện tử xây dựng theo kiến trúc **microserv
 
 | Tài liệu | Nội dung | Tải trực tiếp |
 |---|---|---|
-| [Báo cáo Word v2](output/doc/Bao-cao-PTIT-Anh-Khoi-v2.docx) | Bản chỉnh sửa, gồm phân công, đặc tả, kiến trúc, UML, mẫu thiết kế và kiểm thử | [Tải DOCX](https://raw.githubusercontent.com/phananhtk/ShopAnhKhoiPTIT/main/output/doc/Bao-cao-PTIT-Anh-Khoi-v2.docx) |
-| [Báo cáo PDF v2](output/pdf/Bao-cao-PTIT-Anh-Khoi-v2.pdf) | 26 trang, có mục lục, tài liệu tham khảo và phụ lục | [Tải PDF](https://raw.githubusercontent.com/phananhtk/ShopAnhKhoiPTIT/main/output/pdf/Bao-cao-PTIT-Anh-Khoi-v2.pdf) |
+| [Báo cáo Word v3](output/doc/Bao-cao-PTIT-Anh-Khoi-v3.docx) | Bản chỉnh sửa, gồm phân công, đặc tả, kiến trúc, UML, mẫu thiết kế và kiểm thử | [Tải DOCX](https://raw.githubusercontent.com/phananhtk/ShopAnhKhoiPTIT/main/output/doc/Bao-cao-PTIT-Anh-Khoi-v3.docx) |
+| [Báo cáo PDF v3](output/pdf/Bao-cao-PTIT-Anh-Khoi-v3.pdf) | 28 trang, có mục lục, danh mục hình, bảng, từ viết tắt, tài liệu tham khảo và phụ lục | [Tải PDF](https://raw.githubusercontent.com/phananhtk/ShopAnhKhoiPTIT/main/output/pdf/Bao-cao-PTIT-Anh-Khoi-v3.pdf) |
 | [PowerPoint bảo vệ v3](output/slides/Anh-Khoi-PTIT-v3.pptx) | 10 slide trình bày trong 5 phút, gồm kiến trúc tổng thể, mô hình triển khai và công nghệ sử dụng. 6 slide với 12 câu hỏi phản biện và câu trả lời | [Tải PPTX](https://raw.githubusercontent.com/phananhtk/ShopAnhKhoiPTIT/main/output/slides/Anh-Khoi-PTIT-v3.pptx) |
 
 Mở **Ghi chú** trong PowerPoint để xem lời dẫn và thời lượng của từng thành viên. Nếu trình duyệt mở PDF trong tab mới, chọn biểu tượng tải xuống để lưu tệp.
@@ -326,7 +326,7 @@ Cửa hàng dùng `http://127.0.0.1:5173/api`. Các tuyến `/staff/` và `/admi
 | GET /admin/orders/{id}/invoice/resend/{key} | Trạng thái yêu cầu gửi lại |
 | GET /admin/orders và PUT /admin/orders/{id} | Xem đơn, gửi status theo luồng PLACED → CONFIRMED → COMPLETED |
 
-Đặt hàng cần tiêu đề `Idempotency-Key`. Mỗi đơn mới dùng khóa riêng. Cấu hình ban đầu giới hạn tổng số lượng ở 20 đơn vị. Xem ví dụ JSON trong Phụ lục A của [báo cáo](output/pdf/Bao-cao-PTIT-Anh-Khoi-v2.pdf).
+Đặt hàng cần tiêu đề `Idempotency-Key`. Mỗi đơn mới dùng khóa riêng. Cấu hình ban đầu giới hạn tổng số lượng ở 20 đơn vị. Xem ví dụ JSON trong Phụ lục A của [báo cáo](output/pdf/Bao-cao-PTIT-Anh-Khoi-v3.pdf).
 
 </details>
 
